@@ -1,0 +1,23 @@
+'SupermarketRefrigCert.matrix_injective_of_weighted_perturbation_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermarketRefrigCert.left_factor_injective_of_weighted_perturbation_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermarketRefrigCert.krawczyk_maps_box_of_mean_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupermarketRefrigCert.krawczyk_existence_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupermarketRefrigCert.complex_matrix_invertible_of_residual_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermarketRefrigCert.complex_gershgorin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupermarketRefrigCert.similarity_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupermarketRefrigCert.spectral_stability_of_gershgorin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupermarketRefrigCert.saddle_spectral_dichotomy_of_gershgorin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupermarketRefrigCert.eigenvector_off_component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupermarketRefrigCert.bouligand_ray_exponential_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupermarketRefrigCert.real_gershgorin_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupermarketRefrigCert.gram_rayleigh_le_of_gershgorin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupermarketRefrigCert.common_lyapunov_switched_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOMS_GATE: PASS (14/14 theorems, subset (standard axioms only) of ['Classical.choice', 'Quot.sound', 'propext'], 0 duplicates)

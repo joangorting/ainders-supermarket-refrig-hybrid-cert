@@ -1,0 +1,30 @@
+=== POSITIVE CONTROLS: CONTINUOUS-EVENT HYSTERESIS (T3A, T3B, T3C-1) ===
+  T3A_3lvl_130_150_170     sh=1e-4: max|dTa|=4.99532 mean|dTa|=1.62138 P=[1.3000,1.7000] rack=23.8/h comp=23.8/h avgW=12943.2W
+  T3B_3lvl_125_135_145     sh=1e-4: max|dTa|=4.88515 mean|dTa|=1.28746 P=[1.2675,1.4500] rack=22.0/h comp=22.0/h avgW=13388.0W
+  T3C1_2lvl_130_170        sh=1e-4: max|dTa|=2.49277 mean|dTa|=0.65447 P=[1.2604,1.7000] rack=12.0/h comp=12.0/h avgW=13399.1W
+
+=== MODIFIED CONTINUOUS-VALVE, SAMPLED-RACK PI+DEADBAND (10h, final 5h) ===
+  DB=I-only Ts=   1s sh=0.0001: max|dTa|=0.00000 mean|dTa|=0.00000 P=[1.2881,1.7480] rack=8.0/h comp=8.0/h avgW=12936.3W
+  DB=I-only Ts=  10s sh=0.0001: max|dTa|=0.00000 mean|dTa|=0.00000 P=[1.2878,1.7749] rack=25.2/h comp=25.2/h avgW=12924.9W
+  DB=I-only Ts=  60s sh=0.0001: max|dTa|=6.22628 mean|dTa|=1.78498 P=[1.1208,1.9846] rack=6.4/h comp=8.8/h avgW=12943.7W
+  DB=P+I    Ts=   1s sh=0.0001: max|dTa|=0.00000 mean|dTa|=0.00000 P=[1.2881,1.7480] rack=9.2/h comp=9.2/h avgW=12937.2W
+  DB=P+I    Ts=  10s sh=0.0001: max|dTa|=0.00000 mean|dTa|=0.00000 P=[1.2877,1.7750] rack=25.2/h comp=25.2/h avgW=12924.7W
+  DB=P+I    Ts=  60s sh=0.0001: max|dTa|=5.91278 mean|dTa|=1.34788 P=[1.0566,2.1483] rack=9.8/h comp=14.0/h avgW=12936.6W
+  DB=I-only Ts=   1s sh=0.5   : max|dTa|=0.00000 mean|dTa|=0.00000 P=[1.2881,1.7480] rack=9.2/h comp=9.2/h avgW=12937.1W
+  DB=I-only Ts=  60s sh=0.5   : max|dTa|=5.93387 mean|dTa|=1.69454 P=[1.0865,2.0154] rack=8.2/h comp=11.2/h avgW=12944.0W
+  DB=P+I    Ts=   1s sh=0.5   : max|dTa|=0.00000 mean|dTa|=0.00000 P=[1.2881,1.7481] rack=10.4/h comp=10.4/h avgW=12938.1W
+  DB=P+I    Ts=  60s sh=0.5   : max|dTa|=5.90823 mean|dTa|=0.99941 P=[1.0078,2.0860] rack=14.6/h comp=21.4/h avgW=12942.4W
+
+=== TWO-CLOCK ECC 2007 BENCHMARK TIMING (1s VALVE CLOCK + 60s RACK CLOCK, 10h) ===
+  TwoClock DB=I-only Ts_v=1s Ts_r=60s sh=0.0001: max|dTa|=3.11712e-09 P=[0.9880,2.1524] rack=27.2/h comp=39.6/h avgW=12922.8W (sync)
+  TwoClock DB=I-only Ts_v=1s Ts_r=60s sh=0.5   : max|dTa|=6.09207e+00 P=[1.0571,2.0008] rack=13.8/h comp=19.4/h avgW=12939.5W (diverge)
+  TwoClock DB=P+I    Ts_v=1s Ts_r=60s sh=0.0001: max|dTa|=3.02371e-09 P=[0.9984,2.1481] rack=19.4/h comp=26.8/h avgW=12929.0W (sync)
+  TwoClock DB=P+I    Ts_v=1s Ts_r=60s sh=0.5   : max|dTa|=5.95685e+00 P=[0.9731,2.1347] rack=7.4/h comp=10.0/h avgW=12937.7W (diverge)
+
+=== RK4 STEP-REFINEMENT CONVERGENCE CHECK (I-only, Ts=60s, sh=1e-4) ===
+  dt_max=0.25    s -> first event (u1_on) at t = 91.60541909707953 s
+  dt_max=0.125   s -> first event (u1_on) at t = 91.60541909430671 s
+  dt_max=0.03125 s -> first event (u1_on) at t = 91.60541909412851 s
+  First-event refinement diffs: |dt0.25-dt0.125|=2.773e-09 s, |dt0.125-dt0.03125|=1.782e-10 s
+  10h full run at dt_max=0.125s: max|dTa|=5.91530 (confirms qualitative divergence > 1 deg C)
+>>> ALL PI+DEADBAND, TWO-CLOCK, HYSTERESIS & STEP-REFINEMENT CONTROLS: PASS <<<

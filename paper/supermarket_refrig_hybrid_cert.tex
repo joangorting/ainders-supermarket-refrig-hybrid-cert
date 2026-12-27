@@ -1,0 +1,505 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Computer-Assisted Hybrid-Itinerary and Dual-Backend Certification of Compressor-Induced Symmetry Breaking and Anti-Phase Saddle Instability in a 9-State Supermarket Refrigeration Plant},
+  pdfauthor={Anders Houlberg},
+  pdfsubject={Hybrid dynamical systems, validated ODE integration, supermarket refrigeration, Lean 4},
+  pdfkeywords={hybrid dynamical systems, supermarket refrigeration, validated ODE integration, Poincare map, symmetry breaking, Bouligand derivative, Lean 4},
+  pdfcreator={LaTeX with hyperref},
+  pdfproducer={Tectonic}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Ztwo}{\mathbb{Z}_2}
+\newcommand{\Wbar}{\bar{W}}
+\urlstyle{tt}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\-\do\=\do\,}\makeatother
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+
+\title{\textbf{Computer-Assisted Hybrid-Itinerary and Dual-Backend Certification of Compressor-Induced Symmetry Breaking and Anti-Phase Saddle Instability in a 9-State Supermarket Refrigeration Plant}}
+
+\author{Anders Houlberg\\
+\small Ainders Math Lab, Copenhagen, Denmark\\
+\small ORCID: \href{https://orcid.org/0009-0001-5943-3957}{0009-0001-5943-3957}}
+
+\date{December 25, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We provide computer-assisted proofs of periodic orbit existence, local period-1 uniqueness, hybrid-itinerary integrity, and Floquet/Bouligand stability on the full nine-state nonlinear Danfoss/Aalborg University ECC~2007 supermarket refrigeration plant (two identical display cases coupled through a common R134a suction manifold) under \emph{autonomous continuous-time multi-level hysteresis compressor rack control}. Using a three-layer verification architecture---comprising pure Lean~4.36.0 soundness theorems verified by three independent kernels, a zero-dependency C++17 outward-rounded Picard--Taylor validated-ODE certifier, and an independently implemented 128/160-bit C~Arb and 50-digit \texttt{mpmath.iv} verifier operating in strict fixed-center mode on a machine-readable round-trip certificate---we certify seven theorems at the benchmark's Day operating point (with all printed enclosures strictly outward-rounded and justified directly from full-precision receipts):
+(i)~under the autonomous three-level midpoint-reset hysteresis law $\mathcal{H}_3(1.30,1.50,1.70)$ on the ECC~2007 pressure band $[1.30,1.70]\,\mathrm{bar}$ (exercising all stages $\{0\%,50\%,100\%\}$), exact valve synchronization is locally exponentially unstable along a nonlinearly invariant opening/closing Bouligand cone (Theorem~T3A, $\lambda_\perp \in [2.19614, 2.35837] > 1$) and coexists with a locally unique, exponentially stable period-1 asymmetric attractor $\Gamma_{\mathrm{asym}}^{\mathrm{3\text{-}lvl}}$ having eight transverse switches (Theorem~T1A, $T^* \in [604.34255, 604.34280]\,\mathrm{s}$, $\rho \le 0.95699 < 1$);
+(ii)~under the three-level midpoint-reset law $[1.25,1.35,1.45]\,\mathrm{bar}$, exact synchronization is likewise locally exponentially unstable (Theorem~T3B, $\lambda_\perp \in [1.47531, 1.59269] > 1$);
+(iii)~both three-level and two-level $[1.30,1.70]\,\mathrm{bar}$ rack laws admit a locally unique zero-compressor-switch anti-phase periodic orbit $\Gamma_{\mathrm{anti}}$ that is a hyperbolic codimension-1 saddle (Theorem~T2, $P(t) \in [1.34678, 1.56958]\,\mathrm{bar} \subset (1.30,1.70)$, $\lambda_1 \in [1.05799, 1.13760] > 1$, $|\lambda_{2..8}| \le 0.43720 < 1$, certified e-folding range $\tau_e \in [1.31, 3.01]\,\mathrm{h}$, central value $\approx 6545\,\mathrm{s} \approx 1.82\,\mathrm{h}$);
+(iv)~under two-level deadband switching, synchronization reverses local stability between $DB=0.20\,\mathrm{bar}$ (Theorem~T3C-1, $\lambda_\perp \in [1.79375, 1.92464] > 1$, coexisting with the stable asymmetric attractor Theorem~T1B, $\rho \le 0.58325 < 1$) and $DB=0.22\,\mathrm{bar}$ (Theorem~T3C-2, where all four Bouligand subdifferential cones contract simultaneously in one common quadratic Lyapunov norm across both Arb and \texttt{mpmath.iv}, $\max_k \|J_k\|_P \le 0.91289 < 1$).
+\textbf{Prominent Scope Boundary (Sampled PI+Deadband Comparison):} Numerical RK4 comparisons on the discrete-time sampled PI+deadband rack controller ($K_p=-75$, $\tau_I=50\,\mathrm{s}$, $DB=0.20\,\mathrm{bar}$) show that both rack sampling rate and valve timing govern synchronization: under a continuous-valve, sampled-rack modification, fast sampling ($T_s \in \{1,10\}\,\mathrm{s}$) synchronizes over $10\,\mathrm{h}$ whereas coarse sampling ($T_s=60\,\mathrm{s}$) diverges ($5.9$--$6.2\,^\circ\mathrm{C}$), while under the two-clock ECC~2007 benchmark timing ($1\,\mathrm{s}$ discrete valve clock + $60\,\mathrm{s}$ rack clock), small perturbations ($10^{-4}\,^\circ\mathrm{C}$) synchronize ($\approx 3\times 10^{-9}\,^\circ\mathrm{C}$). Our rigorous theorems therefore apply strictly to the autonomous continuous-time hysteresis rack laws.
+\end{abstract}
+
+\section{Introduction and Scope}
+\label{sec:intro}
+
+Supermarket refrigeration systems couple multiple refrigerated display cases, each governed by local hysteretic thermostatic expansion valves, to a shared suction manifold evacuated by a discrete bank of compressors~\cite{larsen2007ecc}. A widely studied phenomenon in this benchmark is \emph{valve synchronization}: identical display cases tend to open and close their injection valves in phase, producing large suction-pressure excursions and high compressor switching frequencies.
+
+Earlier analytical studies of synchronization in this benchmark---including Wisniewski and Larsen~\cite{wisniewski2008ifac} (which used a simplified $0$--$5\,^\circ\mathrm{C}$ band), Wisniewski, Chen, and Larsen~\cite{wisniewski2009cdc}, Chen et~al.~\cite{chen2009adchem}, Chen and Wisniewski~\cite{chen2010desync}, and Wisniewski, Leth, and Rasmussen~\cite{wisniewski2014ctt}---reduced the nine-state nonlinear R134a plant to a three-state piecewise-affine (PWA) model with a \emph{constant} compressor capacity, discarding the goods and wall thermal dynamics, the nonlinear refrigerant property polynomials, finite evaporator filling ($\tau_{\mathrm{fill}}=40\,\mathrm{s}$), and discrete compressor switching. Similarly, anti-synchronizing control studies such as Larsen et~al.~\cite{larsen2007icr} proposed heuristic phase-shifting and hybrid model-predictive control schemes without validated-numerics proofs or nine-state Floquet spectral certification.
+
+In this paper, we apply computer-assisted validated Taylor--Lohner ODE integration and hybrid Poincar\'e-map certification~\cite{tucker2011} (a time-domain impact-map counterpart to functional-analytic Chebyshev and radii-polynomial methods for piecewise-smooth orbits~\cite{gameiro2016pws}) directly to the \emph{full nine-state nonlinear ECC~2007 Day plant} under autonomous continuous-time multi-level hysteresis compressor rack control. Our main findings refine the qualitative picture established by constant-compressor reductions in three concrete ways:
+\begin{enumerate}
+\item \textbf{Coexistence and local instability of synchronization under autonomous hysteresis:} When discrete multi-level hysteresis rack switching is retained in the full nine-state nonlinear plant, exact in-phase valve synchronization is \emph{locally exponentially unstable} along a nonlinearly invariant Bouligand cone under the ECC~2007 band $[1.30,1.50,1.70]\,\mathrm{bar}$ three-level midpoint-reset law (Theorem~T3A), the two-level $[1.30,1.70]\,\mathrm{bar}$ law (Theorem~T3C-1), and the three-level midpoint-reset law $[1.25,1.35,1.45]\,\mathrm{bar}$ (Theorem~T3B; modeled on a secondary-referenced Aalborg University/Danfoss-supervised M.Sc.\ thesis architecture~\cite{aaufdi}). Under $[1.30,1.50,1.70]\,\mathrm{bar}$ and $[1.30,1.70]\,\mathrm{bar}$, these locally unstable synchronous orbits coexist with rigorously certified, locally unique, exponentially stable period-1 asymmetric limit cycles (Theorems~T1A and~T1B). We explicitly restrict our theorem statements to certified coexistence and local instability; no global basin inclusion or heteroclinic connecting orbit is certified.
+\item \textbf{Zero-switch anti-phase orbit as a slow codimension-1 saddle:} Both $[1.30,1.70]\,\mathrm{bar}$ laws admit a locally unique $\Ztwo$-anti-phase periodic orbit $\Gamma_{\mathrm{anti}}$ whose suction pressure remains strictly inside $(1.30,1.70)\,\mathrm{bar}$ with \emph{zero compressor switches per hour} (Theorem~T2). Its full-period Poincar\'e map has a single unstable Floquet multiplier $\lambda_1 \in [1.05799, 1.13760]$ (certified e-folding time $\tau_e \in [1.31, 3.01]\,\mathrm{h}$, central value $\approx 6545\,\mathrm{s} \approx 1.82\,\mathrm{h}$) and seven strongly contracting multipliers $|\lambda_{2..8}| \le 0.43720$.
+\item \textbf{Certified discrete stability reversal between $DB=0.20$ and $DB=0.22$:} Under two-level deadband hysteresis, synchronization is certified locally exponentially unstable along its $\Ztwo$-symmetric invariant cone pair at $DB=0.20\,\mathrm{bar}$ (Theorem~T3C-1) and locally exponentially stable across all four Bouligand subdifferential cones at $DB=0.22\,\mathrm{bar}$ via a single common quadratic Lyapunov norm verified in both 160-bit Arb and 50-digit \texttt{mpmath.iv} (Theorem~T3C-2). We deliberately claim only this discrete stability change and do \emph{not} claim an unproven supercritical pitchfork normal form or grazing-free continuation across $(0.20,0.22)$.
+\end{enumerate}
+
+\paragraph{Prominent Scope Boundary and Sampled PI+Deadband Comparison.}
+To prevent any misattribution to the benchmark's traditional discrete-time controller, Section~\ref{sec:counterevidence} documents numerical RK4 simulations of the ECC~2007 sampled PI+deadband rack controller ($K_p=-75$, $\tau_I=50\,\mathrm{s}$, $DB=0.20\,\mathrm{bar}$, $P_{\mathrm{ref}}=1.50\,\mathrm{bar}$) under \emph{both} a continuous-valve, sampled-rack modification ($T_s \in \{1,10,60\}\,\mathrm{s}$, both deadband placements, small $10^{-4}\,^\circ\mathrm{C}$ and large $0.50\,^\circ\mathrm{C}$ offsets over $10\,\mathrm{h}$) and the two-clock ECC~2007 benchmark timing ($1\,\mathrm{s}$ valve clock + $60\,\mathrm{s}$ rack clock~\cite{larsen2007ecc}). Under continuous valves, fast rack sampling ($T_s \in \{1,10\}\,\mathrm{s}$) synchronizes over $10\,\mathrm{h}$ whereas coarse rack sampling ($T_s=60\,\mathrm{s}$) diverges; introducing the benchmark's $1\,\mathrm{s}$ discrete valve clock reverses the small-offset behavior at $T_s=60\,\mathrm{s}$ to synchronization. (We also note a bibliographic distinction: in the earlier IFAC~2005 paper~\cite{larsen2005ifac}, $60\,\mathrm{s}$ was the MPC sampling period and the baseline operated with $[0,4]\,^\circ\mathrm{C}$ and a $4.2\,\mathrm{bar}$ pressure reference.) Every theorem certified here is therefore strictly scoped to the autonomous continuous-time multi-level hysteresis rack architecture at the two-case identical ECC~2007 Day parameter point.
+
+\section{The Full 9-State Nonlinear Hybrid Plant}
+\label{sec:model}
+
+\subsection{Continuous-Time Differential Equations}
+Let $x = (P,\, T_{g,1},\, T_{w,1},\, T_{a,1},\, m_{r,1},\, T_{g,2},\, T_{w,2},\, T_{a,2},\, m_{r,2})^\top \in \R^9$ denote the suction manifold pressure $P$ (bar) and, for each identical display case $i \in \{1,2\}$, the goods temperature $T_{g,i}$ ($^\circ\mathrm{C}$), evaporator wall temperature $T_{w,i}$ ($^\circ\mathrm{C}$), air temperature $T_{a,i}$ ($^\circ\mathrm{C}$), and liquid refrigerant mass in the evaporator $m_{r,i}$ (kg). The discrete control inputs are the binary injection valves $u_i \in \{0,1\}$ and the normalized rack compressor capacity $c \in \{0,\frac{1}{2},1\}$.
+
+For each display case $i \in \{1,2\}$, the heat flows and evaporation mass flow rate are
+\begin{align}
+\dot{Q}_{ga,i} &= UA_{ga}(T_{g,i} - T_{a,i}), &
+\dot{Q}_{aw,i} &= UA_{aw}(T_{a,i} - T_{w,i}), \\
+\dot{Q}_{e,i} &= \frac{UA_{wr,\max}}{M_{r,\max}}\, m_{r,i}\,(T_{w,i} - T_e(P)), &
+\dot{m}_{\mathrm{in},i} &= \frac{\dot{Q}_{e,i}}{\Delta h_{lg}(P)}.
+\end{align}
+The nine coupled nonlinear ordinary differential equations~\cite{larsen2007ecc,mintoc} are
+\begin{align}
+\dot{T}_{g,i} &= -\frac{\dot{Q}_{ga,i}}{M_g C_{p,g}}, &
+\dot{T}_{w,i} &= \frac{\dot{Q}_{aw,i} - \dot{Q}_{e,i}}{M_w C_{p,w}}, &
+\dot{T}_{a,i} &= \frac{\dot{Q}_{ga,i} + \dot{Q}_{\mathrm{airload}} - \dot{Q}_{aw,i}}{M_a C_{p,a}}, \label{eq:ode-case}
+\end{align}
+together with the evaporator mass and suction-manifold pressure dynamics
+\begin{align}
+\dot{m}_{r,i} &= \begin{cases}
+(M_{r,\max} - m_{r,i})/\tau_{\mathrm{fill}}, & u_i = 1,\\
+-\dot{m}_{\mathrm{in},i}, & u_i = 0,
+\end{cases} \label{eq:ode-m}\\
+\dot{P} &= \frac{\dot{m}_{\mathrm{in},1} + \dot{m}_{\mathrm{in},2} + \dot{m}_{\mathrm{ref,const}} - c\,\eta_{\mathrm{vol}}\,V_{\mathrm{sl}}\,\rho_{\mathrm{suc}}(P)}{V_{\mathrm{suc}}\,\psi(P)}. \label{eq:ode-p}
+\end{align}
+Here $\psi(P)$ denotes the ECC~2007/MINTOC independently fitted refrigerant-property polynomial correlation approximating $d\rho_{\mathrm{suc}}/dP$ (distinct from the constant derivative $4.6073$ of the affine density fit $\rho_{\mathrm{suc}}(P)$). The instantaneous electrical compressor power consumption is
+\begin{equation}
+W(P, c) = c\,\eta_{\mathrm{vol}}\,V_{\mathrm{sl}}\,f(P),
+\end{equation}
+and the R134a thermodynamic polynomial correlations (valid over the operating suction-pressure range) are
+\begin{align}
+T_e(P) &= -4.3544\,P^2 + 29.2240\,P - 51.2005, \\
+\Delta h_{lg}(P) &= (2170\,P^2 - 17040\,P + 229880)\,\mathrm{J/kg}, \\
+\rho_{\mathrm{suc}}(P) &= 4.6073\,P + 0.3798\,\mathrm{kg/m^3}, \\
+\psi(P) &= -0.0329\,P^3 + 0.2161\,P^2 - 0.4742\,P + 5.4817\,\mathrm{kg/(m^3\cdot bar)}, \\
+f(P) &= (2650\,P^3 - 43460\,P^2 + 249230\,P + 121890)\,\mathrm{J/m^3}.
+\end{align}
+The physical plant parameters are summarized in Table~\ref{tab:params}, while the R134a refrigerant-property polynomial coefficients appear in the preceding thermodynamic equations; all 32 exact rational constants are stored in \code{receipts/certificates/krawczyk_certificates.json} and loaded identically by both validated verifiers.
+
+\begin{table}[t]
+\centering
+\caption{Physical parameters for the two-case ECC~2007 Day plant~\cite{larsen2007ecc,mintoc} and exact rational encodings used in both validated verifiers.}
+\label{tab:params}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Symbol & Value & Exact Rational & Primary Source \\
+\midrule
+$M_g, C_{p,g}, UA_{ga}$ & $200\,\mathrm{kg},\;1000\,\mathrm{J/(kg\cdot K)},\;300\,\mathrm{W/K}$ & $200,\;1000,\;300$ & ECC~2007~\cite{larsen2007ecc}, MINTOC~\cite{mintoc} \\
+$M_w, C_{p,w}, UA_{aw}$ & $260\,\mathrm{kg},\;385\,\mathrm{J/(kg\cdot K)},\;500\,\mathrm{W/K}$ & $260,\;385,\;500$ & ECC~2007~\cite{larsen2007ecc}, MINTOC~\cite{mintoc} \\
+$M_a, C_{p,a}$ & $50\,\mathrm{kg},\;1000\,\mathrm{J/(kg\cdot K)}$ & $50,\;1000$ & ECC~2007~\cite{larsen2007ecc}, MINTOC~\cite{mintoc} \\
+$UA_{wr,\max}, M_{r,\max}, \tau_{\mathrm{fill}}$ & $4000\,\mathrm{W/K},\;1.0\,\mathrm{kg},\;40\,\mathrm{s}$ & $4000,\;1,\;40$ & ECC~2007~\cite{larsen2007ecc}, MINTOC~\cite{mintoc} \\
+$V_{\mathrm{suc}}, V_{\mathrm{sl}}, \eta_{\mathrm{vol}}$ & $5.0\,\mathrm{m^3},\;0.08\,\mathrm{m^3/s},\;0.81$ & $5,\;8/100,\;81/100$ & ECC~2007~\cite{larsen2007ecc}, MINTOC~\cite{mintoc} \\
+$\dot{Q}_{\mathrm{airload}}, \dot{m}_{\mathrm{ref,const}}$ & $3000\,\mathrm{W},\;0.20\,\mathrm{kg/s}$ (Day) & $3000,\;2/10$ & ECC~2007~\cite{larsen2007ecc}, MINTOC~\cite{mintoc}, \cite{chen2009adchem} \\
+Valve thresholds & $T_{\mathrm{close}}=2.0,\;T_{\mathrm{open}}=5.0\,^\circ\mathrm{C}$ & $2,\;5$ & ECC~2007~\cite{larsen2007ecc}, MINTOC~\cite{mintoc} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Exact Periodic Mass Recurrence, Positivity of $m_{r,i}^*$, and Smoothness across $m_{r,i}=0$]
+Along any certified primitive periodic orbit of period $T^*$ having exactly one contiguous open-valve interval ($u_i=1$, duration $T_{\mathrm{on},i} > 0$, integrating $\dot{m}_{r,i} = (M_{r,\max} - m_{r,i})/\tau_{\mathrm{fill}}$) and one contiguous closed-valve interval ($u_i=0$, integrating $\dot{m}_{r,i} = -\alpha_i(t)\,m_{r,i}$ with $\alpha_i(t) = (UA_{wr,\max}/M_{r,\max})(T_{w,i}-T_e(P))/\Delta h_{lg}(P) > 0$) per physical case $i$ per full cycle---a primitive-cycle condition explicitly enforced by both verifiers alongside $M_{r,\max} > 0$---setting $D_i = \int_{u_i=0} \alpha_i(t)\,dt > 0$ yields the exact periodic fixed-point recurrence
+\[
+m_{r,i}^* = \Bigl((m_{r,i}^* - M_{r,\max})\,e^{-T_{\mathrm{on},i}/\tau_{\mathrm{fill}}} + M_{r,\max}\Bigr)\,e^{-D_i}
+\quad\Longrightarrow\quad
+m_{r,i}^* = M_{r,\max}\,\frac{1 - e^{-T_{\mathrm{on},i}/\tau_{\mathrm{fill}}}}{e^{D_i} - e^{-T_{\mathrm{on},i}/\tau_{\mathrm{fill}}}} > 0,
+\]
+strictly establishing $m_{r,i}^*(t) > 0$ for all $t \in [0, T^*]$ even though the certified Krawczyk boxes of radius $2\times 10^{-8}$ or $10^{-7}$ centered at $m_{r,i} = 0$ straddle zero (which is rigorous because the ODE right-hand side~\eqref{eq:ode-case}--\eqref{eq:ode-p} is $C^\infty$ across $m_{r,i}=0$). Over all seven certified orbits at $M_{r,\max}=1\,\mathrm{kg}$, Verifier~A (C++17, using a proved range-reduced pure-interval Taylor-24 exponential) certifies $\min(T_{w,i}-T_e(P)) \ge 2.9927\,\mathrm{K}$ (outward-rounded range of certified closed-valve lower bounds across theorems: $2.9927$--$6.0439\,\mathrm{K}$), $D_i \in [144.94, 176.69]$, and $m_{r,i}^* \in [1.53\times 10^{-77},\,9.48\times 10^{-64}]\,\mathrm{kg}$; independently, Verifier~B (128-bit Arb) certifies $\min(T_{w,i}-T_e(P)) \ge 2.9840\,\mathrm{K}$ (range of certified lower bounds: $2.9840$--$6.0178\,\mathrm{K}$), $D_i \in [144.88, 176.73]$, and $m_{r,i}^* \in [1.47\times 10^{-77},\,1.01\times 10^{-63}]\,\mathrm{kg}$, with verified non-empty $D_i$ and $m_{r,i}^*$ overlap across all seven theorems.
+\end{remark}
+
+\subsection{Autonomous Valve and Multi-Level Compressor Hysteresis Laws}
+Each display case $i \in \{1,2\}$ switches its expansion valve autonomously via standard two-level hysteresis: $u_i : 0 \to 1$ when $T_{a,i}$ crosses $5\,^\circ\mathrm{C}$ upward ($\dot{T}_{a,i}>0$), and $u_i : 1 \to 0$ when $T_{a,i}$ crosses $2\,^\circ\mathrm{C}$ downward ($\dot{T}_{a,i}<0$).
+
+For the compressor rack $c \in \{0,\frac{1}{2},1\}$, we analyze two autonomous continuous-time hysteresis families:
+\begin{itemize}
+\item \textbf{Three-level midpoint-reset hysteresis $\mathcal{H}_3(P_{\mathrm{low}}, P_{\mathrm{mid}}, P_{\mathrm{high}})$:} From $c=\frac{1}{2}$, switch to $c=1$ when $P$ crosses $P_{\mathrm{high}}$ upward and to $c=0$ when $P$ crosses $P_{\mathrm{low}}$ downward; from $c=1$, reset to $c=\frac{1}{2}$ when $P$ crosses $P_{\mathrm{mid}}$ downward; from $c=0$, reset to $c=\frac{1}{2}$ when $P$ crosses $P_{\mathrm{mid}}$ upward. We study both the autonomous three-level midpoint-reset law $\mathcal{H}_3(1.30,1.50,1.70)$ on the ECC~2007 pressure band $[1.30,1.70]\,\mathrm{bar}$ (distinguished from the benchmark's discrete-time sampled PI+deadband rack controller evaluated in Section~\ref{sec:counterevidence}) and the lower band $\mathcal{H}_3(1.25,1.35,1.45)$ (motivated by a secondary-referenced Aalborg University/Danfoss-supervised M.Sc.\ thesis midpoint-reset block~\cite{aaufdi}; because the thesis Appendix~B.3 PDF is not publicly archived, Theorem~T3B certifies the explicitly defined law $\mathcal{H}_3(1.25,1.35,1.45)$ without claiming direct archival verification of the thesis appendix).
+\item \textbf{Two-level deadband hysteresis $\mathcal{H}_2(P_{\mathrm{low}}, P_{\mathrm{high}})$ on $\{\frac{1}{2},1\}$:} From $c=\frac{1}{2}$, switch to $c=1$ when $P$ crosses $P_{\mathrm{high}}$ upward; from $c=1$, switch to $c=\frac{1}{2}$ when $P$ crosses $P_{\mathrm{low}}$ downward. We study $DB=0.20\,\mathrm{bar}$ ($\mathcal{H}_2(1.30,1.70)$) and $DB=0.22\,\mathrm{bar}$ ($\mathcal{H}_2(1.28,1.72)$).
+\end{itemize}
+Every switching threshold is encoded in \code{krawczyk_certificates.json} and loaded into both interval verifiers as an exact rational pair ($125/100$, $128/100$, $130/100$, $135/100$, $145/100$, $150/100$, $170/100$, $172/100$). Since every hysteresis guard becomes inactive immediately after switching, no Filippov sliding mode can occur at any guard.
+
+\section{Poincar\'e Maps, Bouligand Cones, and Verification Architecture}
+\label{sec:methods}
+
+\subsection{Manifold-to-Manifold Hybrid Poincar\'e Maps and \texorpdfstring{$\Ztwo$}{Z2}-Equivariance}
+Fix the eight-dimensional Poincar\'e section $\Sigma_{\max} = \{x \in \R^9 : T_{a,1} = 5\}$, parameterized by the coordinates $z = (P, T_{g,1}, T_{w,1}, m_{r,1}, T_{g,2}, T_{w,2}, T_{a,2}, m_{r,2})^\top \in \R^8$. Along any transverse hybrid itinerary of $N$ arcs joining guard hypersurfaces $\Sigma_0 = \Sigma_{\max}, \Sigma_1, \dots, \Sigma_N = \Sigma_{\max}$ with active guard functions $g_k(x) = x_{j_k} - \theta_k$, let $H_k : \Sigma_{k-1} \to \Sigma_k$ denote the smooth impact map of arc $k$ under mode vector field $f^{(k)}$. Whenever the trajectory tube of every step and crossing bracket stays strictly away from all other active guards and hits $\Sigma_k$ transversely ($f^{(k)}_{j_k} \ne 0$ with the required sign), the chain rule gives the exact manifold-to-manifold Jacobian
+\begin{equation}
+D H_k(x) = \Pi^{(k)}_{j_k}\bigl(H_k(x)\bigr)\, D\phi^{(k)}\bigl(\tau_k(x), x\bigr),
+\qquad
+\Pi^{(k)}_{j}(y) = I_9 - \frac{f^{(k)}(y)\,e_{j}^\top}{f^{(k)}_{j}(y)},
+\label{eq:poincare-proj}
+\end{equation}
+whose $j_k$-th row vanishes identically. Consequently, the full return-map Jacobian is the exact product $D\Phi(z) = \bigl(\prod_{k=N}^{1} D H_k\bigr)|_{T\Sigma_{\max}}$, and every orbit in the certified box follows the exact hybrid itinerary without missing or grazing any active guard. Both Verifier~A and Verifier~B independently validate itinerary non-emptiness, exact physical guard thresholds and directions, exact guard-to-mode transitions, mode continuity between consecutive arcs, and section closure onto $\Sigma_{\max}$.
+
+Because the two display cases are identical, the system is equivariant under the involution $S : \R^9 \to \R^9$ swapping case~1 and case~2. For anti-phase orbits (Theorem~T2), we certify a fixed point $z^* = H(z^*)$ of the two-arc half-period map $H = S \circ \Phi_{\mathrm{half}} : \Sigma_{\max} \to \Sigma_{\max}$. By exact $\Ztwo$-equivariance, $z^*$ is a periodic orbit of the full system with exact full period $T^* = 2\tau(z^*)$ (enclosed by the doubled half-return box enclosure $2\tau(B)$, which also contains the direct four-arc full-period enclosure over $B$), identical global pressure range on both halves, identical time-averaged power $\Wbar = E_{\mathrm{half}}/\tau$, and full-period Floquet monodromy matrix $D\Phi_{\mathrm{full}}(z^*) = (DH(z^*))^2$.
+
+\subsection{First-Opening Section, Branchwise Linearization, and Nonlinear Local Stability}
+The invariant hybrid synchronous set requires equality of both the continuous case coordinates and the discrete injection-valve modes,
+\[
+\mathcal{S}_{\mathrm{hyb}} = \bigl\{(x,u_1,u_2,c) : (T_{g,1},T_{w,1},T_{a,1},m_{r,1}) = (T_{g,2},T_{w,2},T_{a,2},m_{r,2}),\; u_1 = u_2\bigr\},
+\]
+whose continuous-state projection $\mathcal{S} = \{x \in \R^9 : (T_{g,1},T_{w,1},T_{a,1},m_{r,1}) = (T_{g,2},T_{w,2},T_{a,2},m_{r,2})\}$ is \emph{five-dimensional} and whose intersection $\mathcal{S} \cap \Sigma_{\max}$ with the valve-opening section $T_{a,1}=5\,^\circ\mathrm{C}$ is \emph{four-dimensional}, parameterized by $y_4 = (P, T_{g,1}, T_{w,1}, m_{r,1})^\top$. On $\mathcal{S}_{\mathrm{hyb}}$, both valves open simultaneously at $T_{a,1}=T_{a,2}=5\,^\circ\mathrm{C}$ and close simultaneously at $T_{a,1}=T_{a,2}=2\,^\circ\mathrm{C}$. Because the case-swap involution $S$ exchanges $\{T_{a,1}=5\}$ and $\{T_{a,2}=5\}$ rather than preserving $\Sigma_{\max}$, we define the $\Ztwo$-invariant \emph{first-opening union section} in a small neighborhood $\mathcal{U}$ of the synchronous opening point $x_{\mathrm{sync}}^*$,
+\[
+\Sigma_{\mathrm{open}} = \Bigl(\{T_{a,1}=5,\; T_{a,2} \le 5\} \cup \{T_{a,2}=5,\; T_{a,1} \le 5\}\Bigr) \cap \mathcal{U},
+\]
+and the canonical half-section $\Sigma_{\max}^{\le} = \{x \in \Sigma_{\max} : T_{a,2} \le 5\} \cap \mathcal{U}$, equipped with the \emph{single-valued} canonical relabeling map $\pi : \Sigma_{\mathrm{open}} \to \Sigma_{\max}^{\le}$ using the explicit tie-breaker
+\[
+\pi(x) = \begin{cases}
+x, & T_{a,1}=5,\; T_{a,2} \le 5,\\
+S(x), & T_{a,2}=5,\; T_{a,1} < 5.
+\end{cases}
+\]
+Any physical state $x \in \Sigma_{\mathrm{open}}$ is thus represented by a pair $(z, p) \in \Sigma_{\max}^{\le} \times \{\mathrm{id}, S\}$ with $x = p(z)$ and $z = \pi(x) = p(x)$ (since $p^{-1} = p$). Notice an essential subtlety: although the physical first-opening return map $\Phi_{\mathrm{open}} : \Sigma_{\mathrm{open}} \to \Sigma_{\mathrm{open}}$ is continuous across the codimension-2 opening-tie locus $\{T_{a,1}=T_{a,2}=5\}$, equal air temperatures do not imply $x = S(x)$ away from $\mathcal{S}$ (goods/wall temperatures may differ). Consequently, the relabeled map $\bar{\Phi} = \pi \circ \Phi_{\mathrm{open}} : \Sigma_{\max}^{\le} \to \Sigma_{\max}^{\le}$ is \emph{not continuous} across an opening-order-reversal tie boundary away from $\mathcal{S}$, and we do \emph{not} treat $\bar{\Phi}$ as a continuous Bouligand-differentiable map across \texttt{stay}/\texttt{flip} ties.
+
+Instead, we track the carried case permutation $p_n \in \{\mathrm{id}, S\}$ explicitly across four smooth branch extensions. Starting at $z \in \Sigma_{\max}^{\le}$ (so case~1 opens first, $1 \prec 2$, with $T_{a,2} \le 5$), case~1 switches to $u_1=1$ while case~2 remains at $u_2=0$ for a short stagger gap $\delta\tau_{\mathrm{open}}(z) = (5-T_{a,2})/f^{(1,0,c)}_7(z) + O(\|z-z_{\mathrm{sync}}^*\|^2) \ge 0$ until $T_{a,2}=5\,^\circ\mathrm{C}$, contributing the exact linearization $\Pi^{(1,0,c)}_7$ at $z_{\mathrm{sync}}^*$. At simultaneous valve closing $T_{a,1}=T_{a,2}=2\,^\circ\mathrm{C}$, the closing stagger gap yields two smooth branch extensions depending on whether case~1 closes first ($\Pi^{(0,1,c)}_7 \Pi^{(1,1,c)}_3$, active when $\delta T_{a,2,\mathrm{pre}} > 0$ since $\dot{T}_{a,2}<0$) or case~2 closes first ($\Pi^{(1,0,c)}_3 \Pi^{(1,1,c)}_7$, when $\delta T_{a,2,\mathrm{pre}} < 0$). Upon returning to $\Sigma_{\mathrm{open}}$, composing either with $\mathrm{id}$ (when case~1 opens first, updating $p' = p$) or with $S$ (when case~2 opens first, updating $p' = p \circ S$ and absorbing $R_{\mathrm{flip}} = (S \circ \Pi^{(0,0,c)}_7)|_{T\Sigma_{\max}}$) defines four $C^\infty$ branch maps
+\[
+F_k : U \to \Sigma_{\max}, \qquad k \in \{\mathrm{same,stay},\; \mathrm{same,flip},\; \mathrm{swap,stay},\; \mathrm{swap,flip}\},
+\]
+on a common open neighborhood $U \subset \Sigma_{\max}$ of $z_{\mathrm{sync}}^*$ satisfying $F_k(z_{\mathrm{sync}}^*) = z_{\mathrm{sync}}^*$ and exact Jacobians
+\begin{equation}
+\mathcal{B}(z_{\mathrm{sync}}^*) = \bigl\{\,DF_k(z_{\mathrm{sync}}^*)\,\bigr\}_{k=1}^{4}
+= \bigl\{\,J_{\mathrm{same,stay}},\; J_{\mathrm{same,flip}},\; J_{\mathrm{swap,stay}},\; J_{\mathrm{swap,flip}}\,\bigr\}.
+\end{equation}
+Because every arc crossing is transverse, for every $z \in \Sigma_{\max}^{\le} \cap U$ and carried permutation $p \in \{\mathrm{id}, S\}$, the physical return $x' = \Phi_{\mathrm{open}}(p(z))$ belongs to $\Sigma_{\mathrm{open}}$ and its single-valued canonical representative $z' = \pi(x') = p'(x') \in \Sigma_{\max}^{\le}$ satisfies exact equality $z' = F_k(z)$ for an admissible branch $k \in \{1,2,3,4\}$. At an exact physical opening tie $T_{a,1}' = T_{a,2}' = 5$, $\Ztwo$-equivariance $\Phi_{\mathrm{open}} \circ S = S \circ \Phi_{\mathrm{open}}$ yields the exact reconstruction identity $p(F_{\bullet,\mathrm{stay}}(z)) = (p \circ S)(F_{\bullet,\mathrm{flip}}(z)) = x'$, and the single-valued tie convention $\pi(x') = x'$ (hence $p' = \mathrm{id}$) uniquely selects $F_{\bullet,\mathrm{stay}}(z)$ when $p = \mathrm{id}$ and $F_{\bullet,\mathrm{flip}}(z)$ when $p = S$.
+
+\begin{proposition}[Local Nonlinear Escape and Branchwise Common-Norm Orbital Stability]
+\label{prop:nonlinear}
+Let $z^* \in \mathcal{S} \cap \Sigma_{\max}^{\le}$ be a synchronous fixed point with transverse guard crossings at all switches.
+\begin{enumerate}
+\item \textbf{Nonlinear invariant expanding cone (instability):} Suppose $J = J_{\mathrm{same,stay}} = DF_{\mathrm{same,stay}}(z^*)$ has a simple real eigenvalue $\lambda_\perp > 1$ isolated from the remaining spectrum ($\max_{k \ge 2} |\lambda_k| \le \rho_s < 1$) with eigenvector $v_1^{\mathrm{cone}}$ satisfying both strict sign margins $(v_1^{\mathrm{cone}})_{T_{a,2}} < 0$ (opening) and $(M_{\mathrm{pre\text{-}uoff}} v_1^{\mathrm{cone}})_{T_{a,2}} > 0$ (closing). Write $\R^8 = \operatorname{span}(v_1^{\mathrm{cone}}) \oplus E_s$ with spectral projections $P_1, P_s=I-P_1$ onto $\operatorname{span}(v_1^{\mathrm{cone}}), E_s$ in an adapted norm with $\|v_1^{\mathrm{cone}}\|=1$, $\|J|_{E_s}\| \le \tilde{\rho}_s < 1 < \lambda_\perp$, and $C := \max(\|P_1\|,\|P_s\|)$. Because the opening and closing admissibility inequalities are strict and $F_{\mathrm{same,stay}}$ is $C^\infty$ on $U$, there exist $\eta > 0$ and $r_0 > 0$ such that:
+(a)~the punctured cone $\mathcal{C}_\eta \cap B_{r_0} = \{\alpha v_1^{\mathrm{cone}} + w : \alpha > 0,\; w \in E_s,\; \|w\| \le \eta\alpha,\; \|\alpha v_1^{\mathrm{cone}} + w\| \le r_0\}$ lies strictly inside the smooth admissibility domain of $F_{\mathrm{same,stay}}$ (with $F_{\mathrm{same,stay}}(z^*+\delta) \in \{T_{a,2} < 5\}$ so no tie boundary is ever reached); and
+(b)~the Fr\'echet remainder $R(\delta) = F_{\mathrm{same,stay}}(z^*+\delta) - z^* - J\delta$ satisfies $\|R(\delta)\| \le \varepsilon \|\delta\|$ on $B_{r_0}$ with $\varepsilon > 0$ small enough that
+\[
+\tilde{\rho}_s \eta + C\varepsilon(1+\eta) \le \eta\bigl(\lambda_\perp - C\varepsilon(1+\eta)\bigr),
+\qquad
+\lambda_{\mathrm{eff}} := \lambda_\perp - C\varepsilon(1+\eta) > 1.
+\]
+Then $F_{\mathrm{same,stay}}(z^* + \delta) - z^* \in \mathcal{C}_\eta$ with first coordinate $\alpha' \ge \lambda_{\mathrm{eff}} \alpha$ whenever $\delta \in \mathcal{C}_\eta \cap B_{r_0}$. Hence every arbitrarily small initial perturbation in $\mathcal{C}_\eta \cap B_{r_0}$ (and its $\Ztwo$-image under $S$) stays strictly inside the smooth branch and escapes $B_{r_0}$ exponentially, proving local Lyapunov instability of $\Gamma_{\mathrm{sync}}$ under the nonlinear hybrid map.
+\item \textbf{Branchwise common-norm contraction and section-initialized projected orbital stability:} Suppose there exists an invertible $L \in \R^{8\times 8}$ ($P = L^\top L \succ 0$, not required to be $\Ztwo$-invariant) such that $\|L J_k L^{-1}\|_2 \le \gamma < 1$ for every $k \in \{1,2,3,4\}$. Because each of the four branch extensions $F_k : U \to \Sigma_{\max}$ is $C^\infty$ with $F_k(z^*) = z^*$ and $DF_k(z^*) = J_k$, Taylor's theorem yields uniform branchwise Fr\'echet remainder bounds $\|F_k(z^*+\delta) - z^* - J_k\delta\|_P \allowbreak \le (\tilde{\gamma} - \gamma)\|\delta\|_P$ for any fixed $\tilde{\gamma} \in (\gamma, 1)$ on a $P$-ball $B_P(\mu_0) = \{\delta \in \R^8 : \allowbreak \|\delta\|_P \le \mu_0\} \subset U - z^*$. Therefore, for every $k \in \{1,2,3,4\}$ and every $\delta \in B_P(\mu_0)$,
+\[
+\|F_k(z^*+\delta) - z^*\|_P \le \|J_k \delta\|_P + (\tilde{\gamma}-\gamma)\|\delta\|_P \le \tilde{\gamma}\|\delta\|_P \le \mu_0.
+\]
+Consider any section-initialized perturbation $x_0 \in \Sigma_{\mathrm{open}}$ with $z_0 = \pi(x_0) \in z^* + B_P(\mu_0)$ ($x_0 = p_0(z_0)$) launched in the matching post-opening discrete mode ($(u_1,u_2,c)=(1,0,c_{\mathrm{init}})$ when $T_{a,1}=5 > T_{a,2}$, $(0,1,c_{\mathrm{init}})$ when $T_{a,2}=5 > T_{a,1}$, and $(1,1,c_{\mathrm{init}})$ on the tie $T_{a,1}=T_{a,2}=5$). Inductively, for each $n \ge 0$, the physical return $x_{n+1} = \Phi_{\mathrm{open}}(x_n)$ at time $t_{n+1}$ admits an admissible branch $k_n \in \{1,2,3,4\}$ and updated permutation $p_{n+1} \in \{p_n, p_n \circ S\}$---uniquely selecting the branch giving $p_{n+1}=\mathrm{id}$ and $z_{n+1}=\pi(x_{n+1})=x_{n+1}$ at an exact opening tie via $p_n F_{\bullet,\mathrm{stay}}(z_n) = (p_n \circ S) F_{\bullet,\mathrm{flip}}(z_n)$---such that $z_{n+1} = F_{k_n}(z_n) \in z^* + B_P(\mu_0)$ and $\|z_{n+1} - z^*\|_P \le \tilde{\gamma}\|z_n - z^*\|_P$. By induction, $\|z_n - z^*\|_P \le \tilde{\gamma}^n \|z_0 - z^*\|_P$ for all $n \ge 0$ without invoking continuity of $\pi$ or $\bar{\Phi}$. Applying the Euclidean norm equivalence $\sigma_{\min}(L)\|\delta\|_2 \le \|\delta\|_P \le \sigma_{\max}(L)\|\delta\|_2$ at steps $0$ and $n$, and using that $p_n \in \{\mathrm{id}, S\}$ is a Euclidean isometry fixing $x_{\mathrm{sync}}^*$, yields
+\[
+\|x_n - x_{\mathrm{sync}}^*\|_2 = \|p_n(z_n) - p_n(z^*)\|_2 = \|z_n - z^*\|_2 \le \frac{\sigma_{\max}(L)}{\sigma_{\min}(L)}\,\tilde{\gamma}^n \|x_0 - x_{\mathrm{sync}}^*\|_2.
+\]
+Along the $n$-th cycle $t \in [t_n, t_{n+1}]$, every smooth macro-arc has uniformly Lipschitz crossing time $|\tau_m(y) - \tau_m(y^*)| \le L_\tau\|y-y^*\|_2$ and uniformly Lipschitz smooth flow tube $\|\phi^{(m)}(t,y) - \phi^{(m)}(t,y^*)\|_2 \le L_\beta\|y-y^*\|_2$ on the compact certified arc horizon, while the opening and closing valve-stagger durations are bounded by $O(\|x_n - x_{\mathrm{sync}}^*\|_2)$ via the strictly nonzero transverse gap slopes ($f^{(1,0,c)}_7 > 0$, $f^{(0,1,c)}_7 < 0$, $f^{(1,0,c)}_3 < 0$). Restricting $\mu_0$ if needed, the cycle return times satisfy uniform positive bounds $0 < \tau_{\min} \le t_{n+1} - t_n \le \tau_{\max} < \infty$ for all $n \ge 0$, so $t \in [t_n, t_{n+1}]$ implies $t \le (n+1)\tau_{\max}$ and hence $\tilde{\gamma}^n \le \tilde{\gamma}^{-1} e^{-\alpha t}$ with $\alpha = (-\ln\tilde{\gamma})/\tau_{\max} > 0$. Consequently, the projected continuous state satisfies the physical-time exponential orbital decay bound
+\[
+\operatorname{dist}_{\R^9}\bigl(x(t),\,\Gamma_{\mathrm{sync}}\bigr) \le C\,e^{-\alpha t}\,\|x_0 - x_{\mathrm{sync}}^*\|_2 \qquad (\forall\, t \ge 0),
+\]
+establishing local section-initialized exponential orbital stability of the projected continuous state along $\Gamma_{\mathrm{sync}}$ across arbitrary valve-ordering switches (avoiding any discrete-mode metric discontinuity during arbitrarily short valve staggers or hysteresis-interior ambiguity).
+\end{enumerate}
+\end{proposition}
+
+\subsection{Three-Layer Verification Architecture}
+\begin{enumerate}
+\item \textbf{Layer 1 --- Pure Lean~4.36.0 + Mathlib Soundness Layer (\texttt{lean/}):}
+We formalize and machine-check 14 general finite-dimensional theorems (zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Float}, strictly standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}):
+\begin{itemize}
+\item \emph{Krawczyk contraction:} \code{krawczyk_existence_uniqueness} and \code{left_factor_injective_of_weighted_perturbation_lt_one} prove via Banach's fixed-point theorem on the rescaled closed unit ball that weighted-$\ell_\infty$ Krawczyk self-mapping plus contraction factor $L<1$ implies existence and local uniqueness of a fixed point $z^* \in B(z_0,w)$.
+\item \emph{Complex Gershgorin localization:} \code{complex_gershgorin}, \code{spectral_stability_of_gershgorin}, \code{saddle_spectral_dichotomy_of_gershgorin}, \code{eigenvector_off_component_bound}, plus the linear cone-escape lemma \code{bouligand_ray_exponential_escape} establish similarity invertibility from $\|I - RV\|_\infty < 1$, spectral-radius stability bounds, saddle spectral dichotomy, eigenvector enclosures, and linear ray growth. Uniqueness of the single isolated real eigenvalue inside disk~0 (with $\operatorname{Re}(\lambda_0) > 1$, explicitly verified in both \texttt{mpmath.iv} and Arb) follows from classical Gershgorin disk homotopy $A(t) = D + t(A-D)$ ($t \in [0,1]$) and complex-conjugate symmetry of the real characteristic polynomial; local nonlinear escape follows by Proposition~\ref{prop:nonlinear}.
+\item \emph{Common quadratic Lyapunov contraction:} \code{gram_rayleigh_le_of_gershgorin} and \code{common_lyapunov_switched_contraction} prove via the real symmetric spectral theorem that if every transformed Gram matrix $G_k = (L J_k L^{-1})^\top (L J_k L^{-1})$ has Gershgorin upper bound $\le \gamma^2 < 1$ after orthogonal preconditioning $Q_k^{-1} G_k Q_k$, then every switching word $w \in \iota^*$ satisfies $\|J_{w} z\|_P^2 \le (\gamma^2)^{|w|} \|z\|_P^2$; nonlinear stability follows by Proposition~\ref{prop:nonlinear}.
+\end{itemize}
+All 14 target Lean theorems and their transitive dependencies are checked by three independent kernel implementations across four runs: official \texttt{lake --wfail build}, fresh replay via \texttt{leanchecker --fresh}, independent Rust kernel \texttt{nanoda\_bin} (34{,}881 exported declarations), and verified Rust kernel \texttt{con-ron --verified} (33{,}159 verified declarations; the declaration-count difference reflects distinct environment-export filtering conventions in the two external kernel frontends while checking the same target theorem suite).
+
+\item \textbf{Layer 2 --- Dual Fixed-Center Validated-ODE and Spectral Verifiers (\texttt{verifiers/}):}
+
+Both verifiers load the exact round-trip certificate \code{receipts/certificates/krawczyk_certificates.json} in strict \emph{fixed-center mode} (zero Newton relocation during verification), share zero source code, and implement the Taylor--Lohner validated-ODE framework at different Taylor orders (4/5 vs.\ 5/6) and step sizes ($1/16$--$1/32\,\mathrm{s}$ vs.\ $0.25\,\mathrm{s}$):
+\begin{itemize}
+\item \textbf{Verifier~A (\code{verify_refrig_interval.cpp}):} Zero-dependency C++17 outward-rounded IEEE-754 interval arithmetic (\code{-ffp-contract=off}, \texttt{FE\_TONEAREST} startup guard, outward-rounded two-stage \texttt{cube()}, pure interval variational remainder, exact rational parameters/thresholds), structural itinerary validation, Picard--Lindel\"of rough enclosures, order-4/5 Taylor Lohner propagation at $h \in \{1/16, 1/32\}\,\mathrm{s}$ with dyadic refinement down to $1/65536\,\mathrm{s}$, checking every active guard across every step tube, substep, and crossing bracket. Compiles cleanly under both \texttt{-Wall -Wextra -Werror -O3} and \code{-fsanitize=address,undefined} with \code{-fno-sanitize-recover=all}, producing bit-identical logs, full-precision per-arc outputs for the three 8D certificates (\code{T1A}, \code{T1B}, \code{T2}), full \code{spec\_arcs} and aggregate enclosures across all seven theorems, and full-precision return-map and pre-closing Jacobian outputs.
+\item \textbf{Verifier~B (\code{verify_refrig_arb.py}):} An independent 128/160-bit C~Arb (\texttt{python-flint}) and 50-digit \texttt{mpmath.iv} verifier running under \texttt{python3 -O -B} (Python~$\ge 3.12$, zero AST \texttt{assert}s). Preserves strict outward rounding across all backend boundaries using native 160-bit \texttt{arb} inequalities, native \texttt{arb.contains()} Picard inclusion, and lossless 169-bit directed outward conversion (\texttt{\_mpi\_}) with live exact-rational verification across all $852$ runtime transfers. Independently validates exact \texttt{Fraction} rationals, positive physical parameters, rack laws, capacities, primitive single-cycle valve uniqueness, derived \texttt{period\_mult}, and itinerary structure; integrates all seven fixed-center theorems at $h=0.25\,\mathrm{s}$; validates complete Verifier~A certificate-input identity (\code{\_meta.all\_pass}, raw certificate SHA-256 digest, exact theorem-ID set, all 32 physical parameters, normalized rack laws, \code{h\_step}, closure flags, full itineraries, per-theorem \code{pass}, \code{kind}, exact centres/radii, Krawczyk contraction, and positive $D_i$, with RFC~8259 duplicate-decoded-key rejection in both verifiers and exact binary-rational outward decimal formatting on all human-readable certified log endpoints and binary64 round-trip \texttt{\%.17e} interchange in machine-readable JSON/Jacobian files) alongside unconditional fail-closed overlap across all $448$ return-Jacobian, $256$ pre-closing Jacobian, period, pressure, power, decay, and $m_{r,i}^*$ entries; independently certifies dual-backend spectra, nonleading contraction ($\max_{k\ge 2}|\lambda_k|<1$), $\operatorname{Re}(\lambda_0)>1$, and opening/closing Bouligand eigenvector cone signs in \emph{both} Arb and \texttt{mpmath.iv} on \emph{both} Verifier~A and Verifier~B matrices; and loads Theorem~T3C-2 from \code{krawczyk_certificates.json} to certify 4D Krawczyk derivative contraction, full normalized 4D box inclusion, and all four Bouligand cones in both 160-bit Arb and 50-digit \texttt{mpmath.iv}.
+\end{itemize}
+
+\item \textbf{Layer 3 --- Immutable-Binary Adversarial Tamper and Hygiene Suite (\code{audit/tamper_suite.py}):}
+Compiles \code{verify_refrig_interval.cpp} once, records and re-verifies its SHA-256 digest before and after executing all adversarial JSON-certificate mutations (itinerary, guard, parameter, center, radius) directly through that single unmodified binary; replays the literal 10-decimal centres parsed straight from Table~\ref{tab:centers} through the unmodified fixed-center binary; verifies Arb rejection of mutated terminal thresholds ($5.000001$), missing pre-closing matrices, and flipped closing-time signs; enforces unique-row, complete-cell fidelity (exact directional bounds and half-ULP displayed-precision checks) across \texttt{README.md}, Table~\ref{tab:master}, Table~\ref{tab:itinerary}, and Table~\ref{tab:pi}; tests live \texttt{shasum -a 256 -c} 1-byte manifest tampering; enforces symlink-first, literal root-relative duplicate-rejecting exact \code{MANIFEST.sha256} inventory equality; and runs a transparent hash-based release-wide hygiene scan (zero split-string assembly, zero self-exemption) over all source files, raw PDF bytes, and 100\% of decompressed PDF Flate streams.
+\end{enumerate}
+
+\section{Main Certified Theorems}
+\label{sec:theorems}
+
+All theorems below pertain to the nine-state nonlinear hybrid plant~\eqref{eq:ode-case}--\eqref{eq:ode-p} with the ECC~2007 Day parameters of Table~\ref{tab:params}, verified in strict fixed-center mode on the boxes specified in \code{receipts/certificates/krawczyk_certificates.json} (and reproduced to 10 decimal digits in Table~\ref{tab:centers}, whose literal decimal centres likewise pass fixed-center Krawczyk inclusion). Master strictly outward-rounded enclosures are collected in Table~\ref{tab:master}.
+
+\begin{theorem}[T1A: Stable 3-Level Asymmetric Attractor under ECC~2007 Band]
+Under $\mathcal{H}_3(1.30,1.50,1.70)$, there exists a unique fixed point $z^*_{\mathrm{T1A}}$ of the 8-arc Poincar\'e map inside the Krawczyk box of radius $2\times 10^{-8}$ centered at $z_0^{\mathrm{T1A}}$ in Table~\ref{tab:centers} (with $u_1=1,u_2=0,c=\frac{1}{2}$), yielding a locally unique period-1 asymmetric orbit $\Gamma_{\mathrm{asym}}^{\mathrm{3\text{-}lvl}}$ having whole-box period $T^* \in [604.34255, 604.34280]\,\mathrm{s}$, executing eight transverse switches per cycle across all three compressor stages $\{0\%,50\%,100\%\}$ (Table~\ref{tab:itinerary}), maintaining minimum non-target active-guard clearance $\ge 3.733\times 10^{-2}$, and achieving time-averaged electrical power $\Wbar \in [12930.82, 12931.53]\,\mathrm{W}$ ($23.8\,\mathrm{sw/hr}$). Its Poincar\'e return-map Jacobian has spectral radius $\rho(D\Phi(z^*_{\mathrm{T1A}})) \le 0.9569801 < 1$, certifying local exponential stability.
+\end{theorem}
+
+\begin{theorem}[T1B: Stable 2-Level Asymmetric Attractor at $DB=0.20$]
+Under $\mathcal{H}_2(1.30,1.70)$, there exists a unique fixed point $z^*_{\mathrm{T1B}}$ inside the Krawczyk box around $z_0^{\mathrm{T1B}}$ in Table~\ref{tab:centers} (radii $2\times 10^{-8}$, with $3\times 10^{-7}$ and $1\times 10^{-7}$ on $T_{w,2},T_{a,2}$), yielding a locally unique period-1 asymmetric orbit $\Gamma_{\mathrm{asym}}^{\mathrm{2\text{-}lvl}}$ having whole-box period $T^* \in [600.28630, 600.28654]\,\mathrm{s}$, six transverse switches per cycle, global pressure $P(t) \in [1.26038, 1.70001]\,\mathrm{bar}$ (note $P_{\min} < 1.30\,\mathrm{bar}$, illustrating why the two-level law differs from $\mathcal{H}_3$), minimum non-target guard clearance $\ge 5.393\times 10^{-2}$, and power $\Wbar \in [13404.59, 13405.47]\,\mathrm{W}$ ($12.0\,\mathrm{sw/hr}$). Its spectral radius satisfies $\rho(D\Phi(z^*_{\mathrm{T1B}})) \le 0.5832476 < 1$, proving local exponential stability.
+\end{theorem}
+
+\begin{theorem}[T2: Zero-Switch Anti-Phase Codimension-1 Hyperbolic Saddle]
+Under both $\mathcal{H}_3(1.30,1.50,1.70)$ and $\mathcal{H}_2(1.30,1.70)$, there exists a unique fixed point $z^*_{\mathrm{T2}}$ of the $\Ztwo$-half-period map $H$ inside the Krawczyk box of radius $10^{-7}$ around $z_0^{\mathrm{T2}}$ in Table~\ref{tab:centers}, yielding a locally unique $\Ztwo$-anti-phase periodic orbit $\Gamma_{\mathrm{anti}}$ with doubled half-return period enclosure $2\tau(B) \subset [610.66781, 610.66804]\,\mathrm{s}$ (enclosing $T^* = 2\tau(z^*)$ by $\Ztwo$-symmetry and containing the direct four-arc full-period enclosure over $B$) (four transverse valve switches per full period) and global suction pressure $P(t) \in [1.34678, 1.56958]\,\mathrm{bar} \subset (1.30,1.70)$ (minimum clearance $\ge 0.04678\,\mathrm{bar}$ from both compressor thresholds, certifying exactly \emph{zero compressor switches}). Its time-averaged power is $\Wbar \in [12950.02, 12951.21]\,\mathrm{W}$. Its full-period Floquet multipliers satisfy
+\[
+\lambda_1 \in [1.0579940, 1.1375911] > 1, \qquad \max_{2 \le k \le 8} |\lambda_k| \le 0.4371922 < 1,
+\]
+certifying a hyperbolic codimension-1 saddle with certified e-folding time $\tau_e = T^*/\ln\lambda_1 \in [1.31, 3.01]\,\mathrm{h}$ (central value $\approx 6545\,\mathrm{s} \approx 1.82\,\mathrm{h}$).
+\end{theorem}
+
+\begin{theorem}[T3A, T3B, T3C-1: Certified Nonlinear Bouligand Instability of Synchronization]
+On $\mathcal{S} \cap \Sigma_{\max}$, inside each Krawczyk box of radius $10^{-7}$ centered at $y_{4,0}$ in Table~\ref{tab:centers}, there exists a locally unique period-1 synchronous orbit $\Gamma_{\mathrm{sync}}$ satisfying the strict opening-time inequality $(v_1^{\mathrm{cone}})_{T_{a,2}} < 0$ and the strict closing-time inequality $(M_{\mathrm{pre\text{-}uoff}} v_1^{\mathrm{cone}})_{T_{a,2}} > 0$ in both 160-bit Arb and 50-digit \texttt{mpmath.iv} on both Verifier~A and Verifier~B matrices; by Proposition~\ref{prop:nonlinear}(1), $\Gamma_{\mathrm{sync}}$ is locally exponentially unstable under the nonlinear return map along a $\Ztwo$-symmetric invariant expanding cone pair inside $\{1 \prec 2\}$ and $\{2 \prec 1\}$:
+\begin{enumerate}
+\item \textbf{T3A ($\mathcal{H}_3(1.30,1.50,1.70)$, ECC~2007 band):} $T^* \in [598.07229,\allowbreak 598.07252]\,\mathrm{s}$, all stages $\{0\%,\allowbreak 50\%,\allowbreak 100\%\}$ active ($24.1\,\mathrm{sw/hr}$), $\Wbar \in [13042.53,\allowbreak 13043.30]\,\mathrm{W}$, isolated real multiplier $\lambda_\perp \in [2.1961490,\allowbreak 2.3583691] > 1$ ($\max_{k\ge 2}|\lambda_k| \le 0.43019 < 1$), Arb~160b opening ray $(v_1^{\mathrm{cone}})_{T_{a,2}} \in [-0.594748,\allowbreak -0.592955]$, and closing ray $(M_{\mathrm{pre\text{-}uoff}} v_1^{\mathrm{cone}})_{T_{a,2}} \in [3.7732,\allowbreak 3.7942] > 0$ (50-digit \texttt{mpmath.iv} enclosures likewise strictly separated from zero).
+\item \textbf{T3B ($\mathcal{H}_3(1.25,1.35,1.45)$, 3-level midpoint-reset):} $T^* \in [632.11392,\allowbreak 632.11405]\,\mathrm{s}$, global pressure $P(t) \in [1.26176,\allowbreak 1.46517]\,\mathrm{bar}$ strictly clearing $1.25\,\mathrm{bar}$ by $\ge 0.01176\,\mathrm{bar}$ ($11.4\,\mathrm{sw/hr}$), $\Wbar \in [13494.79,\allowbreak 13495.14]\,\mathrm{W}$, isolated multiplier $\lambda_\perp \in [1.4753158,\allowbreak 1.5926889] > 1$ ($\max_{k\ge 2}|\lambda_k| \le 0.41025 < 1$), opening ray $(v_1^{\mathrm{cone}})_{T_{a,2}} \in [-0.595424,\allowbreak -0.593768]$, and $(M_{\mathrm{pre\text{-}uoff}} v_1^{\mathrm{cone}})_{T_{a,2}} \in [4.3023,\allowbreak 4.3173] > 0$.
+\item \textbf{T3C-1 ($\mathcal{H}_2(1.30,1.70)$, 2-level $DB=0.20$):} $T^* \in [586.00514,\allowbreak 586.00539]\,\mathrm{s}$ ($12.3\,\mathrm{sw/hr}$), $\Wbar \in [13426.37,\allowbreak 13427.27]\,\mathrm{W}$, isolated multiplier $\lambda_\perp \in [1.7937574,\allowbreak 1.9246400] > 1$ ($\max_{k\ge 2}|\lambda_k| \le 0.44669 < 1$), $(v_1^{\mathrm{cone}})_{T_{a,2}} \in [-0.593647,\allowbreak -0.591349]$, and $(M_{\mathrm{pre\text{-}uoff}} v_1^{\mathrm{cone}})_{T_{a,2}} \in [4.0121,\allowbreak 4.0399] > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[T3C-2: Certified 4-Cone Common-Lyapunov Stability of Synchronization at $DB=0.22$]
+Under $\mathcal{H}_2(1.28,1.72)$, inside the Krawczyk box of radius $10^{-7}$ centered at $y_{4,0}$ in Table~\ref{tab:centers}, there exists a locally unique period-1 synchronous orbit $\Gamma_{\mathrm{sync}}$ with $T^* \in [579.50784, 579.50813]\,\mathrm{s}$, $P(t) \in [1.25899, 1.72001]\,\mathrm{bar}$, and $\Wbar \in [13424.70, 13425.68]\,\mathrm{W}$. Loading the exact \code{T3C-2} certificate box ($r=10^{-7}$) from \code{krawczyk_certificates.json} and verifying both 4D Krawczyk derivative contraction ($\|I - A(I-J_4)\|_w \le 3.11\times 10^{-3}$) and full normalized 4D box inclusion including the residual ($\le 5.75\times 10^{-3} < 1$) on that same box independently in both 160-bit Arb and 50-digit \texttt{mpmath.iv} (via live exact-rational verified 169-bit transfers), there exists an explicit invertible upper-triangular Cholesky witness $L \in \R^{8\times 8}$ ($P = L^\top L \succ 0$, embedded in \code{verifiers/verify_refrig_arb.py}) such that all four Bouligand subdifferential pieces contract simultaneously in the common quadratic Lyapunov norm $\|z\|_P = \|Lz\|_2$:
+\[
+\|J_{\mathrm{same,stay}}\|_P \le 0.87595,\quad
+\|J_{\mathrm{same,flip}}\|_P \le 0.91289,\quad
+\|J_{\mathrm{swap,stay}}\|_P \le 0.87352,\quad
+\|J_{\mathrm{swap,flip}}\|_P \le 0.90542 < 1.
+\]
+By the Lean-verified theorem \code{common_lyapunov_switched_contraction} together with Proposition~\ref{prop:nonlinear}(2), $\Gamma_{\mathrm{sync}}$ enjoys local section-initialized exponential orbital stability of the projected continuous state under the nonlinear hybrid flow across arbitrary valve-ordering switches at $DB=0.22$.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Master certified enclosures across all seven theorems (strictly outward-rounded from fixed-center C++17 Picard--Taylor and dual-backend \texttt{mpmath.iv} 50d + Arb 160b spectra; for anti-phase T2, $T^*$ is the doubled half-return enclosure $2\tau(B)$; all seven fixed-center ODEs also independently replicated in 128-bit Arb).}
+\label{tab:master}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Thm & Whole-Box $T^*$ [s] & Global $P(t)$ [bar] & Min Guard & $\Wbar$ [W] & Krawczyk & Certified Spectrum \\
+\midrule
+T1A & $[604.34255,604.34280]$ & $[1.29999,1.70001]$ & $3.73\times 10^{-2}$ & $[12930.8,12931.6]$ & $4.80\times 10^{-3}$ & $\rho \le 0.95699 < 1$ \\
+T1B & $[600.28630,600.28654]$ & $[1.26038,1.70001]$ & $5.39\times 10^{-2}$ & $[13404.5,13405.5]$ & $2.44\times 10^{-2}$ & $\rho \le 0.58325 < 1$ \\
+T2  & $[610.66781,610.66804]$ & $[1.34678,1.56958]$ & $4.67\times 10^{-2}$ & $[12950.0,12951.3]$ & $7.46\times 10^{-5}$ & $\lambda_1 \in [1.0579,1.1376]$ \\
+T3A & $[598.07229,598.07252]$ & $[1.29999,1.70001]$ & $4.93\times 10^{-2}$ & $[13042.5,13043.3]$ & $1.21\times 10^{-3}$ & $\lambda_\perp \in [2.1961,2.3584]$ \\
+T3B & $[632.11392,632.11405]$ & $[1.26176,1.46517]$ & $1.17\times 10^{-2}$ & $[13494.7,13495.2]$ & $5.07\times 10^{-4}$ & $\lambda_\perp \in [1.4753,1.5927]$ \\
+T3C-1 & $[586.00514,586.00539]$ & $[1.26018,1.70001]$ & $3.30\times 10^{-1}$ & $[13426.3,13427.3]$ & $1.21\times 10^{-3}$ & $\lambda_\perp \in [1.7937,1.9247]$ \\
+T3C-2 & $[579.50784,579.50813]$ & $[1.25899,1.72001]$ & $7.15\times 10^{-2}$ & $[13424.7,13425.7]$ & $2.04\times 10^{-3}$ & $\max_4 \|J_k\|_P \le 0.9129$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Certified fixed-center Krawczyk box centres on $\Sigma_{\max}$ ($T_{a,1}=5\,^\circ\mathrm{C}$) displayed to 10 decimal digits (full 17-digit IEEE-754 round-trip centres are shipped in \code{receipts/certificates/krawczyk_certificates.json}; the literal 10-digit centres below also pass fixed-center Krawczyk inclusion in \code{audit/tamper_suite.py}). Box radii are $2\times 10^{-8}$ (T1A; T1B with $3\times 10^{-7}, 10^{-7}$ on $T_{w,2},T_{a,2}$) and $10^{-7}$ (T2, T3A, T3B, T3C-1, T3C-2). Zero $m_{r,i}$ entries denote Krawczyk box centres; by Remark~1 every certified periodic orbit has $m_{r,i}^* > 0$ ($10^{-77}$--$10^{-63}\,\mathrm{kg}$ at valve opening).}
+\label{tab:centers}
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\multicolumn{5}{@{}l}{\emph{Part A: Pressure and Case~1 Coordinates (all 7 theorems; for T3A--T3C-2, Case~2 equals Case~1 with $T_{a,2}=5$)}} \\
+Thm & $P_0$ [bar] & $T_{g,1,0}$ [$^\circ\mathrm{C}$] & $T_{w,1,0}$ [$^\circ\mathrm{C}$] & $m_{r,1,0}$ [kg] \\
+\midrule
+T1A & $1.4032234367$ & $2.2873413374$ & $1.8269882541$ & $0$ \\
+T1B & $1.3831688369$ & $2.3291982837$ & $1.8066150508$ & $0$ \\
+T2 & $1.3471271048$ & $2.2471413548$ & $1.8465547209$ & $0$ \\
+T3A & $1.3495521237$ & $2.3302983532$ & $1.8060755323$ & $0$ \\
+T3B & $1.2617691684$ & $2.1399591392$ & $1.8987031473$ & $0$ \\
+T3C-1 & $1.2601858955$ & $2.3731632829$ & $1.7851908342$ & $0$ \\
+T3C-2 & $1.2589928220$ & $2.4049507771$ & $1.7696996467$ & $0$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Part B: Case~2 Coordinates (asymmetric and anti-phase theorems T1A, T1B, T2)}} \\
+Thm & $T_{g,2,0}$ [$^\circ\mathrm{C}$] & $T_{w,2,0}$ [$^\circ\mathrm{C}$] & $T_{a,2,0}$ [$^\circ\mathrm{C}$] & $m_{r,2,0}$ [kg] \\
+\midrule
+T1A & $2.0169369291$ & $0.2968760442$ & $3.8828264339$ & $0$ \\
+T1B & $2.4111541761$ & $-4.4813900537$ & $4.6375332909$ & $0.5452241390$ \\
+T2 & $1.7108365633$ & $-4.1618212730$ & $0.8539500655$ & $1.4462\times 10^{-20}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Certified hybrid itineraries for Theorem~T1A (all 8 transverse switches under $\mathcal{H}_3(1.30,1.50,1.70)$) and Theorem~T2 (half-period 2-switch anti-phase orbit with zero compressor switches). Whole-box $\tau$ intervals and Min Other Guard lower bounds are strictly outward-rounded from full-precision C++17 exports; the Approx.\ Slope column reports midpoint transversality crossing slopes.}
+\label{tab:itinerary}
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Arc & Mode $(u_1,u_2,c)$ & Target Guard & Whole-Box $\tau$ [s] & Approx.\ Slope & Min Other Guard \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Theorem T1A (3-Level Midpoint-Reset Asymmetric Attractor, 8 switches/cycle)}} \\
+1 & $(1,0,0.5)$ & $T_{a,1}=2.0\downarrow$ & $[75.20591,\,75.20595]$ & $-6.864\times 10^{-2}$ & $1.012\times 10^{-1}$ \\
+2 & $(0,0,0.5)$ & $T_{a,2}=5.0\uparrow$ & $[14.35026,\,14.35029]$ & $+1.204\times 10^{-2}$ & $9.985\times 10^{-2}$ \\
+3 & $(0,1,0.5)$ & $P=1.70\uparrow$ & $[62.46679,\,62.46684]$ & $+7.923\times 10^{-4}$ & $2.907\times 10^{-1}$ \\
+4 & $(0,1,1.0)$ & $T_{a,2}=2.0\downarrow$ & $[19.40557,\,19.40562]$ & $-6.619\times 10^{-2}$ & $3.733\times 10^{-2}$ \\
+5 & $(0,0,1.0)$ & $P=1.50\downarrow$ & $[4.70745,\,4.70750]$ & $-8.337\times 10^{-3}$ & $2.999\times 10^{0}$ \\
+6 & $(0,0,0.5)$ & $P=1.30\downarrow$ & $[314.69137,\,314.69143]$ & $-2.468\times 10^{-4}$ & $1.984\times 10^{-1}$ \\
+7 & $(0,0,0.0)$ & $P=1.50\uparrow$ & $[25.75679,\,25.75681]$ & $+7.774\times 10^{-3}$ & $1.089\times 10^{0}$ \\
+8 & $(0,0,0.5)$ & $T_{a,1}=5.0\uparrow$ & $[87.75837,\,87.75840]$ & $+1.199\times 10^{-2}$ & $1.032\times 10^{-1}$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Theorem T2 (Anti-Phase Half-Period Map $H$, zero compressor switches)}} \\
+1 & $(1,0,0.5)$ & $T_{a,1}=2.0\downarrow$ & $[73.28248,\,73.28253]$ & $-7.129\times 10^{-2}$ & $4.678\times 10^{-2}$ \\
+2 & $(0,0,0.5)$ & $T_{a,2}=5.0\uparrow$ & $[232.05142,\,232.05150]$ & $+1.195\times 10^{-2}$ & $4.712\times 10^{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent 128-Bit Arb Replication and 448+256 Cross-Overlap.}
+Verifier~B (\code{verify_refrig_arb.py}) independently integrates \emph{all seven fixed-center theorems} in 128-bit Arb ball arithmetic with zero shared source code, yielding (outward-rounded):
+T1A $T^* \in [604.34240,\allowbreak 604.34299]\,\mathrm{s}$, $\Wbar \in [12929.34, 12933.02]\,\mathrm{W}$, $\rho \le 0.95836 < 1$;
+T1B $T^* \in [600.28613, 600.28658]\,\mathrm{s}$, $\Wbar \in [13402.71, 13407.35]\,\mathrm{W}$, $\rho \le 0.74876 < 1$;
+T2 $T^* \in [610.66772, 610.66803]\,\mathrm{s}$, $P(t) \in [1.34674, 1.56959]\,\mathrm{bar}$, $\lambda_1 \in [1.05139, 1.14420] > 1$;
+T3A $T^* \in [598.07220, 598.07261]\,\mathrm{s}$;
+T3B $T^* \in [632.11383, 632.11411]\,\mathrm{s}$;
+T3C-1 $T^* \in [586.00506, 586.00541]\,\mathrm{s}$; and
+T3C-2 $T^* \in [579.50775, 579.50815]\,\mathrm{s}$.
+Each certified period, pressure, and power, return-map Jacobian entry ($448/448$ intervals), and pre-closing Bouligand Jacobian entry ($256/256$ intervals) overlaps non-emptily between Verifier~A and Verifier~B under a fail-closed checker, and dual-backend spectral plus opening/closing cone sign certifications pass independently on \emph{both} Verifier~A and Verifier~B Jacobian matrices (e.g., Arb-ODE closing-time rays: T3A $[3.770, 3.798] > 0$, T3B $[4.299, 4.321] > 0$, T3C-1 $[4.009, 4.043] > 0$).
+
+\paragraph{Same-Deadband Operational Comparison (Switching Frequency vs.\ Power).}
+Comparing attractors strictly at the \emph{same} controller parameters prevents misleading cross-deadband power attributions. Under $\mathcal{H}_3(1.30,1.50,1.70)$, the stable asymmetric attractor $\Gamma_{\mathrm{asym}}^{\mathrm{3\text{-}lvl}}$ consumes virtually the same average electrical power as anti-phase ($\Wbar \in [12930.8, 12931.6]\,\mathrm{W}$ vs.\ $[12950.0, 12951.3]\,\mathrm{W}$, a $-0.15\%$ difference), while incurring $23.8$ adjacent-stage compressor transitions per hour versus $0$ switches per hour on $\Gamma_{\mathrm{anti}}$ (an operational switching-frequency burden; note the plant ODE contains no calibrated mechanical wear model). Under $\mathcal{H}_2(1.30,1.70)$, $\Gamma_{\mathrm{asym}}^{\mathrm{2\text{-}lvl}}$ consumes $\Wbar \in [13404.5, 13405.5]\,\mathrm{W}$ ($12.0\,\mathrm{sw/hr}$), which is $+3.5\%$ higher than $\Gamma_{\mathrm{anti}}$ (and slightly lower than unstable synchronization at $[13426.3, 13427.3]\,\mathrm{W}$, $12.3\,\mathrm{sw/hr}$).
+
+\section{Prominent Scope Boundary: Sampled PI+Deadband Control}
+\label{sec:counterevidence}
+
+The ECC~2007 benchmark~\cite{larsen2007ecc} also defines a traditional discrete-time PI+deadband rack controller ($K_p=-75$, $\tau_I=50\,\mathrm{s}$, $DB=0.20\,\mathrm{bar}$, $P_{\mathrm{ref}}=1.50\,\mathrm{bar}$, quantized to $\{0\%,50\%,100\%\}$ at thresholds $25\%$ and $75\%$) operating in a \emph{two-clock} architecture with a $1\,\mathrm{s}$ discrete valve-control clock and a $60\,\mathrm{s}$ compressor-control clock. To separate rack-sampling effects from valve-clock effects, \code{verifiers/verify_pi_deadband.py} performs non-validated numerical RK4 integrations ($\Delta t_{\max}=0.25\,\mathrm{s}$, $36{,}000\,\mathrm{s} = 10\,\mathrm{h}$, reporting final-$5\,\mathrm{h}$ diagnostics) across both standard deadband placements (integral-only vs.\ both P and I) under two distinct timing models:
+\begin{enumerate}
+\item \textbf{Continuous-valve, sampled-rack modification:} valves switch continuously using 44-iteration bisection event-location brackets ($<10^{-11}\,\mathrm{s}$ search bracket width; RK4 step-refinement across $\Delta t_{\max} \in \{0.25, 0.125, 0.03125\}\,\mathrm{s}$ places the first opening event at $t = 91.605419097, 91.605419094, 91.605419094\,\mathrm{s}$, a numerical discretization discrepancy of $\approx 2.95\,\mathrm{ns}$, and halving $\Delta t_{\max}$ to $0.125\,\mathrm{s}$ on the $60\,\mathrm{s}$ I-only run preserves qualitative divergence at $\max|\Delta T_a| = 5.915\,^\circ\mathrm{C}$). Under this same integrator, all three unstable hysteresis laws (T3A, T3B, T3C-1) serve as positive controls and diverge cleanly ($\max|\Delta T_a| = 4.995, 4.885, 2.493\,^\circ\mathrm{C}$).
+\item \textbf{Two-clock ECC~2007 benchmark timing:} discrete $1\,\mathrm{s}$ valve polling combined with the $60\,\mathrm{s}$ compressor rack clock.
+\end{enumerate}
+As compressor switching diagnostics derived from the ECC~2007 counting convention~\cite{larsen2007ecc} (noting that the full benchmark switching score in \cite[\S 5.3.2, Eq.~(20)]{larsen2007ecc} additionally weights valve actuations by $1/100$), Table~\ref{tab:pi} reports \emph{both} rack-level state changes per hour (\texttt{Rack/h}) and individual equal-capacity compressor transitions per hour ($2|c_{\mathrm{new}}-c_{\mathrm{old}}|$, \texttt{Comp/h}), since a direct $0\% \leftrightarrow 100\%$ step switches two compressors simultaneously (whereas our autonomous hysteresis laws use adjacent capacity steps where both metrics coincide). All printed $P(t)$ ranges in Table~\ref{tab:pi} are strictly outward-rounded to enclose the reported numerical observations. Whereas all seven rigorous hysteresis theorems keep $P(t) \in [1.2589, 1.7201]\,\mathrm{bar} \subset [1,2]\,\mathrm{bar}$ (strictly inside the polynomial correlation domain of the R134a suction fits), several $T_s=60\,\mathrm{s}$ sampled PI+deadband numerical trajectories briefly excursion outside $[1,2]\,\mathrm{bar}$ (reaching $[0.973, 2.153]\,\mathrm{bar}$), where the benchmark polynomial correlations are evaluated by direct extrapolation.
+
+\begin{table}[t]
+\centering
+\caption{Numerical RK4 $10\,\mathrm{h}$ comparison of sampled PI+deadband control ($K_p=-75$, $\tau_I=50\,\mathrm{s}$, $DB=0.20\,\mathrm{bar}$, $P_{\mathrm{ref}}=1.50\,\mathrm{bar}$; final $5\,\mathrm{h}$ reported; outward-rounded $P(t)$ ranges; \texttt{Rack/h} and \texttt{Comp/h} are compressor switching diagnostics excluding the $1/100$-weighted valve term of ECC~2007 Eq.~(20)). Top: modified continuous-valve, sampled-rack timing. Bottom: two-clock ECC~2007 benchmark timing ($1\,\mathrm{s}$ valve clock + $60\,\mathrm{s}$ rack clock), where $1\,\mathrm{s}$ valve polling reverses small-offset behavior at $T_s=60\,\mathrm{s}$ back to synchronization.}
+\label{tab:pi}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llllllllll@{}}
+\toprule
+DB & Clock & $\Delta T_a(0)$ & $\max|\Delta T_a|$ & $\mathrm{mean}|\Delta T_a|$ & $P(t)$ [bar] & Rack/h & Comp/h & Avg.\ $W$ [W] & 10h Regime \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Modified Continuous-Valve, Sampled-Rack Timing}} \\
+I-only & 1s & $10^{-4}$ & $\mathbf{0.00000}$ & $0.00000$ & $[1.288,\,1.749]$ & $8.0$ & $8.0$ & $12{,}936.3$ & Sync \\
+I-only & 10s & $10^{-4}$ & $\mathbf{0.00000}$ & $0.00000$ & $[1.287,\,1.775]$ & $25.2$ & $25.2$ & $12{,}924.9$ & Sync \\
+I-only & 60s & $10^{-4}$ & $6.22628$ & $1.78498$ & $[1.120,\,1.985]$ & $6.4$ & $8.8$ & $12{,}943.7$ & Diverge \\
+P+I & 1s & $10^{-4}$ & $\mathbf{0.00000}$ & $0.00000$ & $[1.288,\,1.749]$ & $9.2$ & $9.2$ & $12{,}937.2$ & Sync \\
+P+I & 10s & $10^{-4}$ & $\mathbf{0.00000}$ & $0.00000$ & $[1.287,\,1.776]$ & $25.2$ & $25.2$ & $12{,}924.7$ & Sync \\
+P+I & 60s & $10^{-4}$ & $5.91278$ & $1.34788$ & $[1.056,\,2.149]$ & $9.8$ & $14.0$ & $12{,}936.6$ & Diverge \\
+\midrule
+I-only & 1s & $0.50$ & $\mathbf{0.00000}$ & $0.00000$ & $[1.288,\,1.749]$ & $9.2$ & $9.2$ & $12{,}937.1$ & Sync \\
+I-only & 60s & $0.50$ & $5.93387$ & $1.69454$ & $[1.086,\,2.016]$ & $8.2$ & $11.2$ & $12{,}944.0$ & Diverge \\
+P+I & 1s & $0.50$ & $\mathbf{0.00000}$ & $0.00000$ & $[1.288,\,1.749]$ & $10.4$ & $10.4$ & $12{,}938.1$ & Sync \\
+P+I & 60s & $0.50$ & $5.90823$ & $0.99941$ & $[1.007,\,2.086]$ & $14.6$ & $21.4$ & $12{,}942.4$ & Diverge \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Two-Clock ECC~2007 Benchmark Timing ($1\,\mathrm{s}$ Valve Clock + $60\,\mathrm{s}$ Rack Clock)}} \\
+I-only & 1s/60s & $10^{-4}$ & $\mathbf{3.12\times 10^{-9}}$ & $0.00000$ & $[0.987,\,2.153]$ & $27.2$ & $39.6$ & $12{,}922.8$ & Sync \\
+I-only & 1s/60s & $0.50$ & $6.09207$ & $1.59749$ & $[1.057,\,2.001]$ & $13.8$ & $19.4$ & $12{,}939.5$ & Diverge \\
+P+I & 1s/60s & $10^{-4}$ & $\mathbf{3.02\times 10^{-9}}$ & $0.00000$ & $[0.998,\,2.149]$ & $19.4$ & $26.8$ & $12{,}929.0$ & Sync \\
+P+I & 1s/60s & $0.50$ & $5.95685$ & $1.98992$ & $[0.973,\,2.135]$ & $7.4$ & $10.0$ & $12{,}937.7$ & Diverge \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:pi} reveals two key boundaries on finite $10\,\mathrm{h}$ horizons:
+(a)~under the continuous-valve, sampled-rack modification, fast sampling ($T_s \in \{1,10\}\,\mathrm{s}$) synchronizes over $10\,\mathrm{h}$ for both $10^{-4}\,^\circ\mathrm{C}$ and (at $T_s=1\,\mathrm{s}$) $0.50\,^\circ\mathrm{C}$ initial offsets across both deadband conventions, whereas coarse $T_s=60\,\mathrm{s}$ sampling diverges ($5.9$--$6.2\,^\circ\mathrm{C}$); and
+(b)~under the two-clock ECC~2007 benchmark timing ($1\,\mathrm{s}$ valve clock + $60\,\mathrm{s}$ rack clock), discrete $1\,\mathrm{s}$ valve polling reverses the small-offset ($10^{-4}\,^\circ\mathrm{C}$) outcome at $T_s=60\,\mathrm{s}$ back to synchronization ($\approx 3\times 10^{-9}\,^\circ\mathrm{C}$), while large offsets ($0.50\,^\circ\mathrm{C}$) still diverge. This sharply delineates the scope of Theorems~T1A--T3C-2: our rigorous computer-assisted proofs apply strictly to autonomous continuous-time hysteresis switching, and do not claim synchronization or desynchronization for sampled PI+deadband control.
+
+\section{Prior Art, Limitations, and Verification Disclosure}
+\label{sec:discussion}
+
+\subsection{Relation to Prior Work}
+Poincar\'e-map stability analysis of display-case synchronization was introduced on the three-state constant-compressor PWA model by Wisniewski and Larsen~\cite{wisniewski2008ifac}, Wisniewski, Chen, and Larsen~\cite{wisniewski2009cdc}, and Wisniewski, Leth, and Rasmussen~\cite{wisniewski2014ctt}. Desynchronization schemes based on heuristic threshold counters and hybrid MPC were investigated by Larsen et~al.~\cite{larsen2007icr} and Chen and Wisniewski~\cite{chen2010desync} (likewise analyzed on the three-state constant-compressor model). Rigorous computer-assisted periodic-orbit proofs for piecewise-smooth ODEs via Chebyshev series and radii polynomials were developed by Gameiro, Lessard, and Ricaud~\cite{gameiro2016pws}; our work instead uses validated Taylor--Lohner time-domain impact-map integration~\cite{tucker2011}. The primary contribution of the present work is not a new general numerical method, nor an industrial deployment claim, but the first rigorous computer-assisted certification of periodic orbits, full hybrid itineraries, Bouligand cone stability/instability, and anti-phase Floquet spectra on the full nine-state nonlinear R134a ECC~2007 plant with discrete multi-level hysteresis rack switching.
+
+\subsection{Explicit Limitations}
+\begin{enumerate}
+\item \textbf{Single parameter point, symmetric two-case plant, and local scope:} All seven theorems are proved for two identical display cases at the ECC~2007 Day parameter point (Table~\ref{tab:params}), with local period-1 uniqueness inside each certified Krawczyk box and local coexistence/instability claims (no global basin or heteroclinic connection is certified). Extending certification to heterogeneous cases, Night loads, or $N \ge 3$ display cases remains open.
+\item \textbf{No proved bifurcation normal form:} Theorems~T3C-1 ($DB=0.20$) and~T3C-2 ($DB=0.22$) prove opposite local stability at two discrete deadband values. We do not claim a proved supercritical pitchfork bifurcation or grazing-free continuation on $(0.20,0.22)$.
+\item \textbf{No experimental plant data or calibrated wear model:} All results pertain strictly to the mathematical ODE benchmark~\eqref{eq:ode-case}--\eqref{eq:ode-p}; no physical supermarket field measurements, calibrated compressor wear curves, or demonstrated energy savings are claimed.
+\item \textbf{Soundness boundary of Lean vs.\ validated numerics:} Pure Lean~4.36.0 machine-checks the general finite-dimensional Krawczyk, Gershgorin dichotomy, linear ray-escape, and common-Lyapunov theorems; the local piecewise-$C^1$ remainder steps are given in Proposition~\ref{prop:nonlinear}; and the continuous-time fixed-center ODE integration, guard-clearance checks, and interval matrix computations are verified outside Lean by two independently implemented validated-arithmetic verifiers (C++17, plus C~Arb and \texttt{mpmath.iv}).
+\end{enumerate}
+
+\subsection{AI-Assisted Research and Verification Disclosure}
+This work was conducted using Ainders Math Lab's AI-assisted mathematical research and formal-verification workflow, combining human direction with commercial frontier language models from Google, OpenAI, and Anthropic (covering literature analysis, hybrid-dynamics exploration, Lean~4 formalization, verifier engineering, and independent multi-model adversarial review). Pure Lean~4.36.0 proves the general algebraic and analytic verification theorems (weighted-box Krawczyk contraction, complex Gershgorin localization/exclusion, and common quadratic Lyapunov contraction across finite Bouligand cones); the dual independently implemented fixed-center validated-ODE verifiers (C++17 Picard--Taylor and 128/160-bit C~Arb + 50-digit \texttt{mpmath.iv}) certify the continuous-time trajectories, active-guard clearances, whole-box periods/powers, and interval spectra; and the sampled PI+deadband comparison in Section~\ref{sec:counterevidence} explicitly marks the boundary outside the reduced autonomous hysteresis model. The human author (Anders Houlberg, ORCID~\code{0009-0001-5943-3957}) takes full responsibility for this release.
+
+\begin{thebibliography}{12}
+\setlength{\itemsep}{2pt}
+
+\bibitem{larsen2007ecc}
+L.~F.~S. Larsen, R.~Izadi-Zamanabadi, and R.~Wisniewski,
+``Supermarket Refrigeration System --- Benchmark for Hybrid System Control,''
+in \emph{Proc.\ European Control Conference (ECC)}, Kos, Greece, 2007, pp.~113--120.
+
+\bibitem{larsen2005ifac}
+L.~F.~S. Larsen, T.~Geyer, and M.~Morari,
+``Hybrid Model Predictive Control in Supermarket Refrigeration Systems,''
+in \emph{Proc.\ 16th IFAC World Congress}, Prague, Czech Republic, 2005.
+
+\bibitem{larsen2007icr}
+L.~F.~S. Larsen, C.~Thybo, R.~Wisniewski, and R.~Izadi-Zamanabadi,
+``Anti-synchronizing control for supermarket refrigeration systems,''
+in \emph{Proc.\ 22nd IIR International Congress of Refrigeration (ICR)}, Beijing, China, 2007.
+
+\bibitem{wisniewski2008ifac}
+R.~Wisniewski and L.~F.~S. Larsen,
+``Method for Analysis of Synchronization Applied to Supermarket Refrigeration System,''
+in \emph{Proc.\ 17th IFAC World Congress}, Seoul, Korea, 2008, pp.~3665--3670.
+
+\bibitem{wisniewski2009cdc}
+R.~Wisniewski, L.~Chen, and L.~F.~S. Larsen,
+``Synchronization Analysis of the Supermarket Refrigeration System,''
+in \emph{Proc.\ 48th IEEE Conference on Decision and Control (CDC)}, Shanghai, China, 2009, pp.~5562--5567.
+
+\bibitem{chen2009adchem}
+L.~Chen, T.~Green, L.~F.~S. Larsen, R.~Wisniewski, and R.~Izadi-Zamanabadi,
+``Performance Monitoring in Supermarket Refrigeration Systems --- Synchronization of Refrigerated Display Cases,''
+in \emph{Proc.\ IFAC ADCHEM}, Istanbul, Turkey, 2009.
+
+\bibitem{chen2010desync}
+L.~Chen and R.~Wisniewski,
+``De-synchronization of the Distributed Refrigeration System,''
+\emph{Advanced Materials Research}, vols.~139--141, pp.~2221--2224, 2010.
+
+\bibitem{wisniewski2014ctt}
+R.~Wisniewski, J.-J. Leth, and J.~G. Rasmussen,
+``Analysis of synchronization in a supermarket refrigeration system,''
+\emph{Control Theory and Technology}, vol.~12, no.~2, pp.~154--162, 2014,
+doi:10.1007/s11768-014-0077-2.
+
+\bibitem{aaufdi}
+A.~T. Kieu and K.~B. Rasmussen (supervisors Z.~Yang and R.~Izadi-Zamanabadi),
+\emph{Fault Detection and Isolation for a Supermarket Refrigeration System},
+M.Sc.\ Thesis, Aalborg University Esbjerg, June 2009 (secondary-referenced three-level midpoint-reset compressor hysteresis architecture; Appendix~B.3 PDF not publicly archived).
+
+\bibitem{mintoc}
+S.~Sager et~al.,
+\emph{MINTOC: Mixed-Integer Optimal Control Benchmark Library --- Supermarket Refrigeration Problem},
+available at \url{https://mintoc.de/index.php/Supermarket_refrigeration_system}.
+
+\bibitem{gameiro2016pws}
+M.~Gameiro, J.-P. Lessard, and Y.~Ricaud,
+``Rigorous numerics for piecewise-smooth systems: a functional analytic approach based on Chebyshev series,''
+\emph{Journal of Computational and Applied Mathematics}, vol.~292, pp.~654--673, 2016,
+doi:10.1016/j.cam.2015.05.016.
+
+\bibitem{tucker2011}
+W.~Tucker,
+\emph{Validated Numerics: A Short Introduction to Rigorous Computations},
+Princeton University Press, 2011.
+
+\end{thebibliography}
+
+\end{document}

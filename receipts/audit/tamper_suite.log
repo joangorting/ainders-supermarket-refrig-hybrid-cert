@@ -1,0 +1,587 @@
+Unmodified C++17 binary SHA-256 (PRE):  7c08aadfb068a746a6efabfd84e74161ef8ac116dc9a061afb7300641c99fd72
+  [001/231] PASS  cpp_bin_sha256_recorded_before_tampers
+  [002/231] PASS  cpp_cert_t2_drop_arc2
+  [003/231] PASS  cpp_cert_t1a_drop_arc8
+  [004/231] PASS  cpp_cert_t1a_wrong_guard_dir
+  [005/231] PASS  cpp_cert_t1a_wrong_threshold_169
+  [006/231] PASS  cpp_cert_t1a_exact_rat_170_plus_1e_16
+  [007/231] PASS  cpp_cert_t1a_inadmissible_comp_075
+  [008/231] PASS  cpp_cert_t1a_bad_law_ordering
+  [009/231] PASS  cpp_cert_t1a_unknown_law_name
+  [010/231] PASS  cpp_cert_t1a_break_mode_continuity
+  [011/231] PASS  cpp_cert_t1b_bad_closing_guard
+  [012/231] PASS  cpp_cert_t2_period_mult_1
+  [013/231] PASS  cpp_cert_t2_simultaneous_uoff_true
+  [014/231] PASS  cpp_cert_t3a_drop_uoff_flag
+  [015/231] PASS  cpp_cert_t3a_wrong_c_init
+  [016/231] PASS  cpp_cert_t3a_break_symmetry
+  [017/231] PASS  cpp_cert_t2_zero_radius
+  [018/231] PASS  cpp_cert_t1a_center_shifted_outside_box
+  [019/231] PASS  cpp_cert_t1a_bad_law_type
+  [020/231] PASS  cpp_cert_t2_empty_itinerary
+  [021/231] PASS  cpp_param_M_goods
+  [022/231] PASS  cpp_param_Cp_goods
+  [023/231] PASS  cpp_param_UA_ga
+  [024/231] PASS  cpp_param_M_wall
+  [025/231] PASS  cpp_param_Cp_wall
+  [026/231] PASS  cpp_param_UA_aw
+  [027/231] PASS  cpp_param_M_air
+  [028/231] PASS  cpp_param_Cp_air
+  [029/231] PASS  cpp_param_UA_wr_max
+  [030/231] PASS  cpp_param_tau_fill
+  [031/231] PASS  cpp_param_V_suc
+  [032/231] PASS  cpp_param_V_sl
+  [033/231] PASS  cpp_param_eta_vol
+  [034/231] PASS  cpp_param_Q_airload
+  [035/231] PASS  cpp_param_m_ref_const
+  [036/231] PASS  cpp_param_c_Te0
+  [037/231] PASS  paper_tab_centers_literal_fixed_center_pass
+  [038/231] PASS  arb_to_mp_iv_exact_edge_rationals_superset
+  [039/231] PASS  arb_to_mp_iv_all_640_matrix_entries_superset
+  [040/231] PASS  arb_picard_subset_rejects_wider_ball
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=pf | ||I - R*V||_inf(mp) <= 7.984e-14
+  Disk 1: ctr~=-1.0515724-0.0000000j | mp:|lam| in [1.0504668, 1.0526781] (r<=1.11e-03) | Arb:[1.0504670, 1.0526779]
+  Disk 2: ctr~=+0.5604278-0.0000000j | mp:|lam| in [0.0682912, 1.0525643] (r<=4.93e-01) | Arb:[0.0682914, 1.0525642]
+  Disk 3: ctr~=+0.3690044-0.0728770j | mp:|lam| in [0.0000000, 1.0253130] (r<=6.50e-01) | Arb:[0.0000000, 1.0253128]
+  Disk 4: ctr~=+0.3690044+0.0728770j | mp:|lam| in [0.0000000, 1.0250148] (r<=6.49e-01) | Arb:[0.0000000, 1.0250146]
+  Disk 5: ctr~=+0.0000089+0.0000014j | mp:|lam| in [0.0000000, 1.0066359] (r<=1.01e+00) | Arb:[0.0000000, 1.0066357]
+>>> EXPONENTIAL STABILITY CHECK: rho_mp <= 1.0526781 (>= 1), rho_arb <= 1.0526779 (>= 1) : FAIL <<<
+  [041/231] PASS  spec_t1a_scale_1_10_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=pf | ||I - R*V||_inf(mp) <= 8.287e-16
+  Disk 1: ctr~=-0.9559749+0.0000000j | mp:|lam| in [0.0000000, 67.8478427] (r<=6.69e+01) | Arb:[0.0000000, 67.8478462]
+  Disk 2: ctr~=+0.5094798+0.0000000j | mp:|lam| in [0.0000000, 67.8400145] (r<=6.74e+01) | Arb:[0.0000000, 67.8400168]
+  Disk 3: ctr~=+0.3354585-0.0662518j | mp:|lam| in [0.0000000, 77.7205024] (r<=7.74e+01) | Arb:[0.0000000, 77.7205053]
+  Disk 4: ctr~=+0.3354585+0.0662518j | mp:|lam| in [0.0000000, 77.7079691] (r<=7.74e+01) | Arb:[0.0000000, 77.7079720]
+  Disk 5: ctr~=+0.0000081+0.0000013j | mp:|lam| in [0.0000000, 71.5854910] (r<=7.16e+01) | Arb:[0.0000000, 71.5854927]
+>>> EXPONENTIAL STABILITY CHECK: rho_mp <= 77.7205024 (>= 1), rho_arb <= 77.7205053 (>= 1) : FAIL <<<
+  [042/231] PASS  spec_t1a_inflate_rad_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=pf | ||I - R*V||_inf(mp) <= 4.833e-14
+  Disk 1: ctr~=+0.7799200+0.0000000j | mp:|lam| in [0.5099943, 1.0498456] (r<=2.70e-01) | Arb:[0.5099943, 1.0498456]
+  Disk 2: ctr~=+0.3682795+0.3793817j | mp:|lam| in [0.0098641, 1.0476050] (r<=5.19e-01) | Arb:[0.0100556, 1.0474135]
+  Disk 3: ctr~=+0.3682795-0.3793817j | mp:|lam| in [0.0100556, 1.0474135] (r<=5.19e-01) | Arb:[0.0098641, 1.0476051]
+  Disk 4: ctr~=-0.0391190-0.0000000j | mp:|lam| in [0.0000000, 1.0478938] (r<=1.01e+00) | Arb:[0.0000000, 1.0478938]
+  Disk 5: ctr~=+0.0000297+0.0000005j | mp:|lam| in [0.0000000, 1.0279114] (r<=1.03e+00) | Arb:[0.0000000, 1.0279114]
+>>> EXPONENTIAL STABILITY CHECK: rho_mp <= 1.0498456 (>= 1), rho_arb <= 1.0498456 (>= 1) : FAIL <<<
+  [043/231] PASS  spec_t1b_scale_1_80_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=pf | ||I - R*V||_inf(mp) <= 4.861e-14
+  Disk 1: ctr~=+0.4332889-0.0000000j | mp:|lam| in [0.0000000, 2299.1546386] (r<=2.30e+03) | Arb:[0.0000000, 2299.1547362]
+  Disk 2: ctr~=+0.2045997+0.2107676j | mp:|lam| in [0.0000000, 2264.0870033] (r<=2.27e+03) | Arb:[0.0000000, 2264.0964229]
+  Disk 3: ctr~=+0.2045997-0.2107676j | mp:|lam| in [0.0000000, 2264.0963290] (r<=2.27e+03) | Arb:[0.0000000, 2264.0870893]
+  Disk 4: ctr~=-0.0217328-0.0000000j | mp:|lam| in [0.0000000, 2299.1603394] (r<=2.30e+03) | Arb:[0.0000000, 2299.1604354]
+  Disk 5: ctr~=+0.0000162+0.0000005j | mp:|lam| in [0.0000000, 2212.7901768] (r<=2.22e+03) | Arb:[0.0000000, 2212.7902668]
+>>> EXPONENTIAL STABILITY CHECK: rho_mp <= 2299.1603394 (>= 1), rho_arb <= 2299.1604354 (>= 1) : FAIL <<<
+  [044/231] PASS  spec_t1b_inflate_rad_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=saddle | ||I - R*V||_inf(mp) <= 1.064e-14
+  Disk 1: ctr~=+0.7931551+0.0000000j | mp:|lam| in [0.7644006, 0.8219096] (r<=2.88e-02) | Arb:[0.7644006, 0.8219096]
+  Disk 2: ctr~=+0.3120291+0.0000000j | mp:|lam| in [0.3081868, 0.3158714] (r<=3.85e-03) | Arb:[0.3081868, 0.3158714]
+  Disk 3: ctr~=+0.2937821+0.0000000j | mp:|lam| in [0.2900709, 0.2974933] (r<=3.72e-03) | Arb:[0.2900709, 0.2974933]
+  Disk 4: ctr~=+0.0276220+0.0000000j | mp:|lam| in [0.0270851, 0.0281588] (r<=5.37e-04) | Arb:[0.0270851, 0.0281588]
+  Disk 5: ctr~=+0.0000086+0.0000000j | mp:|lam| in [0.0000000, 0.0027758] (r<=2.77e-03) | Arb:[0.0000000, 0.0027758]
+>>> CODIM-1 SADDLE CHECK: lam_1 in [0.7644006, 0.8219096] (Arb [0.7644006, 0.8219096], Re_lo=0.7644006 <= 1), max|lam_{2..8}| <= 0.3158714 < 1 : FAIL <<<
+  [045/231] PASS  spec_t2_scale_0_85_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=saddle | ||I - R*V||_inf(mp) <= 1.352e-14
+  Disk 1: ctr~=+6.8612033+0.0000000j | mp:|lam| in [6.6124625, 7.1099441] (r<=2.49e-01) | Arb:[6.6124625, 7.1099441]
+  Disk 2: ctr~=+2.6992137+0.0000000j | mp:|lam| in [2.6659764, 2.7324510] (r<=3.33e-02) | Arb:[2.6659764, 2.7324510]
+  Disk 3: ctr~=+2.5413675+0.0000000j | mp:|lam| in [2.5092641, 2.5734710] (r<=3.22e-02) | Arb:[2.5092641, 2.5734710]
+  Disk 4: ctr~=+0.2389443+0.0000000j | mp:|lam| in [0.2343007, 0.2435879] (r<=4.65e-03) | Arb:[0.2343007, 0.2435879]
+  Disk 5: ctr~=+0.0000740+0.0000000j | mp:|lam| in [0.0000000, 0.0240113] (r<=2.40e-02) | Arb:[0.0000000, 0.0240114]
+>>> CODIM-1 SADDLE CHECK: lam_1 in [6.6124625, 7.1099441] (Arb [6.6124625, 7.1099441], Re_lo=6.6124625 > 1), max|lam_{2..8}| <= 2.7324510 >= 1 : FAIL <<<
+  [046/231] PASS  spec_t2_scale_2_50_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): full_neg ===
+  mode=saddle | ||I - R*V||_inf(mp) <= 1.404e-14
+  Disk 1: ctr~=-1.0977925+0.0000000j | mp:|lam| in [1.0579940, 1.1375911] (r<=3.98e-02) | Arb:[1.0579940, 1.1375911]
+  Disk 2: ctr~=-0.4318742+0.0000000j | mp:|lam| in [0.4265562, 0.4371922] (r<=5.32e-03) | Arb:[0.4265562, 0.4371922]
+  Disk 3: ctr~=-0.4066188+0.0000000j | mp:|lam| in [0.4014822, 0.4117554] (r<=5.14e-03) | Arb:[0.4014822, 0.4117554]
+  Disk 4: ctr~=-0.0382311+0.0000000j | mp:|lam| in [0.0374881, 0.0389741] (r<=7.43e-04) | Arb:[0.0374881, 0.0389741]
+  Disk 5: ctr~=-0.0000118+0.0000000j | mp:|lam| in [0.0000000, 0.0038419] (r<=3.83e-03) | Arb:[0.0000000, 0.0038419]
+>>> CODIM-1 SADDLE CHECK: lam_1 in [1.0579940, 1.1375911] (Arb [1.0579940, 1.1375911], Re_lo=-1.1375911 <= 1), max|lam_{2..8}| <= 0.4371922 < 1 : FAIL <<<
+  [047/231] PASS  spec_t2_negate_full_period_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=saddle | ||I - R*V||_inf(mp) <= 1.478e-14
+  Disk 1: ctr~=+2.2565365+0.0000000j | mp:|lam| in [0.0000000, 380.2107522] (r<=3.78e+02) | Arb:[0.0000000, 391.1561655]
+  Disk 2: ctr~=+0.9203036+0.0000000j | mp:|lam| in [0.0000000, 190.0414015] (r<=1.90e+02) | Arb:[0.0000000, 196.0261444]
+  Disk 3: ctr~=+0.8867819+0.0000000j | mp:|lam| in [0.0000000, 244.7978941] (r<=2.44e+02) | Arb:[0.0000000, 249.6281065]
+  Disk 4: ctr~=+0.2866842+0.0000000j | mp:|lam| in [0.0000000, 220.6123770] (r<=2.21e+02) | Arb:[0.0000000, 228.4846255]
+  Disk 5: ctr~=+0.1667840+0.0000000j | mp:|lam| in [0.0000000, 13900.9180419] (r<=1.40e+04) | Arb:[0.0000000, 10224.9854861]
+>>> CODIM-1 SADDLE CHECK: lam_1 in [0.0000000, 380.2107522] (Arb [0.0000000, 391.1561655], Re_lo=-388.9605805 <= 1), max|lam_{2..8}| <= 13900.9180419 >= 1 : FAIL <<<
+  [048/231] PASS  spec_t2_inflate_rad_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): s300 ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.261e-14
+  Disk 1: ctr~=+6.8317772+0.0000000j | mp:|lam| in [6.5884472, 7.0751072] (r<=2.44e-01) | Arb:[6.5884472, 7.0751072]
+  Disk 2: ctr~=+1.2635414+0.0000000j | mp:|lam| in [1.2414698, 1.2856130] (r<=2.21e-02) | Arb:[1.2414698, 1.2856130]
+  Disk 3: ctr~=+1.1678258+0.0000000j | mp:|lam| in [1.1413046, 1.1943470] (r<=2.66e-02) | Arb:[1.1413046, 1.1943470]
+  Disk 4: ctr~=-0.0810070+0.0000000j | mp:|lam| in [0.0800607, 0.0819533] (r<=9.47e-04) | Arb:[0.0800607, 0.0819533]
+  Disk 5: ctr~=+0.0000203+0.0000000j | mp:|lam| in [0.0000000, 1.2905642] (r<=1.30e+00) | Arb:[0.0000000, 1.2905643]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.594748, -0.592955] | mp:[-0.597457, -0.590247] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+3.773245, +3.794141] | mp:[+3.737028, +3.830359] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [6.5884472, 7.0751072] (Re_lo=6.5884472 > 1), max|lam_{2..8}| <= 1.2905642 >= 1 : FAIL <<<
+  [049/231] PASS  spec_t3a_scale_3_00_nonleading_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.472e-14
+  Disk 1: ctr~=+0.9109036+0.0000000j | mp:|lam| in [0.8784596, 0.9433477] (r<=3.25e-02) | Arb:[0.8784596, 0.9433477]
+  Disk 2: ctr~=+0.1684722+0.0000000j | mp:|lam| in [0.1655293, 0.1714151] (r<=2.95e-03) | Arb:[0.1655293, 0.1714151]
+  Disk 3: ctr~=+0.1557101+0.0000000j | mp:|lam| in [0.1521739, 0.1592463] (r<=3.54e-03) | Arb:[0.1521739, 0.1592463]
+  Disk 4: ctr~=-0.0108009+0.0000000j | mp:|lam| in [0.0106747, 0.0109271] (r<=1.27e-04) | Arb:[0.0106747, 0.0109271]
+  Disk 5: ctr~=+0.0000027+0.0000000j | mp:|lam| in [0.0000000, 0.1720753] (r<=1.73e-01) | Arb:[0.0000000, 0.1720753]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.594748, -0.592955] | mp:[-0.597457, -0.590247] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+3.773245, +3.794141] | mp:[+3.737028, +3.830359] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [0.8784596, 0.9433477] (Re_lo=0.8784596 <= 1), max|lam_{2..8}| <= 0.1720753 < 1 : FAIL <<<
+  [050/231] PASS  spec_t3a_scale_0_40_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.478e-15
+  Disk 1: ctr~=+0.4935727+0.0000000j | mp:|lam| in [0.4762644, 0.5108810] (r<=1.74e-02) | Arb:[0.4762644, 0.5108810]
+  Disk 2: ctr~=+0.4211805+0.0000000j | mp:|lam| in [0.4139719, 0.4283891] (r<=7.21e-03) | Arb:[0.4139719, 0.4283891]
+  Disk 3: ctr~=-0.1258739+0.0000000j | mp:|lam| in [0.0607347, 0.1910132] (r<=6.52e-02) | Arb:[0.0607347, 0.1910132]
+  Disk 4: ctr~=-0.0270023+0.0000000j | mp:|lam| in [0.0262737, 0.0277310] (r<=7.29e-04) | Arb:[0.0262737, 0.0277310]
+  Disk 5: ctr~=-0.0000157+0.0000000j | mp:|lam| in [0.0000000, 0.1857683] (r<=1.86e-01) | Arb:[0.0000000, 0.1857683]
+  Opening-time ray v1_cone[Ta2] in Arb:[+0.000000, +0.000000] | mp:[-0.000034, +0.000034] (NOT < 0) (ok=False)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+0.292885, +0.293825] | mp:[+0.289335, +0.297376] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [0.4762644, 0.5108810] (Re_lo=0.4762644 <= 1), max|lam_{2..8}| <= 0.4283891 < 1 : FAIL <<<
+  [051/231] PASS  spec_t3a_zero_ta2_row_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 8.210e-15
+  Disk 1: ctr~=+0.4935727+0.0000000j | mp:|lam| in [0.4819373, 0.5052082] (r<=1.17e-02) | Arb:[0.4819373, 0.5052082]
+  Disk 2: ctr~=+0.4211805+0.0000000j | mp:|lam| in [0.4142864, 0.4280745] (r<=6.90e-03) | Arb:[0.4142864, 0.4280745]
+  Disk 3: ctr~=-0.1258739+0.0000000j | mp:|lam| in [0.0756772, 0.1760707] (r<=5.02e-02) | Arb:[0.0756772, 0.1760707]
+  Disk 4: ctr~=-0.0270023+0.0000000j | mp:|lam| in [0.0264845, 0.0275201] (r<=5.18e-04) | Arb:[0.0264845, 0.0275201]
+  Disk 5: ctr~=+0.0000213+0.0000000j | mp:|lam| in [0.0000000, 0.1169635] (r<=1.17e-01) | Arb:[0.0000000, 0.1169635]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.406293, -0.405859] | mp:[-0.410687, -0.401465] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+2.465903, +2.470253] | mp:[+2.428746, +2.507411] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [0.4819373, 0.5052082] (Re_lo=0.4819373 <= 1), max|lam_{2..8}| <= 0.4280745 < 1 : FAIL <<<
+  [052/231] PASS  spec_t3a_zero_ta2_true_col_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 8.014e-15
+  Disk 1: ctr~=-2.2772591+0.0000000j | mp:|lam| in [2.1961490, 2.3583691] (r<=8.12e-02) | Arb:[2.1961490, 2.3583691]
+  Disk 2: ctr~=-0.4211805+0.0000000j | mp:|lam| in [0.4138232, 0.4285377] (r<=7.36e-03) | Arb:[0.4138232, 0.4285377]
+  Disk 3: ctr~=-0.3892753+0.0000000j | mp:|lam| in [0.3804348, 0.3981157] (r<=8.85e-03) | Arb:[0.3804348, 0.3981157]
+  Disk 4: ctr~=+0.0270023+0.0000000j | mp:|lam| in [0.0266869, 0.0273178] (r<=3.16e-04) | Arb:[0.0266869, 0.0273178]
+  Disk 5: ctr~=-0.0000068+0.0000000j | mp:|lam| in [0.0000000, 0.4301881] (r<=4.31e-01) | Arb:[0.0000000, 0.4301881]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.594748, -0.592955] | mp:[-0.597457, -0.590247] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+3.773245, +3.794141] | mp:[+3.737028, +3.830359] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [2.1961490, 2.3583691] (Re_lo=-2.3583691 <= 1), max|lam_{2..8}| <= 0.4301881 < 1 : FAIL <<<
+  [053/231] PASS  spec_t3a_negate_eig_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 8.014e-15
+  Disk 1: ctr~=+2.2772591+0.0000000j | mp:|lam| in [2.1961490, 2.3583691] (r<=8.12e-02) | Arb:[2.1961490, 2.3583691]
+  Disk 2: ctr~=+0.4211805+0.0000000j | mp:|lam| in [0.4138232, 0.4285377] (r<=7.36e-03) | Arb:[0.4138232, 0.4285377]
+  Disk 3: ctr~=+0.3892753+0.0000000j | mp:|lam| in [0.3804348, 0.3981157] (r<=8.85e-03) | Arb:[0.3804348, 0.3981157]
+  Disk 4: ctr~=-0.0270023+0.0000000j | mp:|lam| in [0.0266869, 0.0273178] (r<=3.16e-04) | Arb:[0.0266869, 0.0273178]
+  Disk 5: ctr~=+0.0000068+0.0000000j | mp:|lam| in [0.0000000, 0.4301881] (r<=4.31e-01) | Arb:[0.0000000, 0.4301881]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.594748, -0.592955] | mp:[-0.597457, -0.590247] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[-3.794141, -3.773245] | mp:[-3.830359, -3.737028] (NOT > 0) (ok=False)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [2.1961490, 2.3583691] (Re_lo=2.1961490 > 1), max|lam_{2..8}| <= 0.4301881 < 1 : FAIL <<<
+  [054/231] PASS  spec_t3a_flip_pre_uoff_sign_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 2.122e-14
+  Disk 1: ctr~=+2.2772591+0.0000000j | mp:|lam| in [0.0000000, 15.6415682] (r<=1.34e+01) | Arb:[0.0000000, 15.6415684]
+  Disk 2: ctr~=+0.4211805+0.0000000j | mp:|lam| in [0.0000000, 17.8858041] (r<=1.75e+01) | Arb:[0.0000000, 17.8858043]
+  Disk 3: ctr~=+0.3892753+0.0000000j | mp:|lam| in [0.0000000, 13.0198501] (r<=1.27e+01) | Arb:[0.0000000, 13.0198503]
+  Disk 4: ctr~=-0.0270023+0.0000000j | mp:|lam| in [0.0000000, 8.8827578] (r<=8.86e+00) | Arb:[0.0000000, 8.8827581]
+  Disk 5: ctr~=+0.0000068+0.0000000j | mp:|lam| in [0.0000000, 1193.3381079] (r<=1.20e+03) | Arb:[0.0000000, 1193.3381360]
+  [055/231] PASS  spec_t3a_inflate_rad_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.462e-14
+  Disk 1: ctr~=+0.9204014+0.0000000j | mp:|lam| in [0.8851895, 0.9556134] (r<=3.53e-02) | Arb:[0.8851895, 0.9556134]
+  Disk 2: ctr~=+0.2427988+0.0000000j | mp:|lam| in [0.2394503, 0.2461472] (r<=3.35e-03) | Arb:[0.2394503, 0.2461472]
+  Disk 3: ctr~=+0.2283740+0.0000000j | mp:|lam| in [0.2241939, 0.2325541] (r<=4.19e-03) | Arb:[0.2241939, 0.2325541]
+  Disk 4: ctr~=-0.0000491+0.0000000j | mp:|lam| in [0.0000000, 0.0583413] (r<=5.83e-02) | Arb:[0.0000000, 0.0583413]
+  Disk 5: ctr~=+0.0000046+0.0000000j | mp:|lam| in [0.0000000, 0.0573296] (r<=5.74e-02) | Arb:[0.0000000, 0.0573296]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.595424, -0.593768] | mp:[-0.596888, -0.592305] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+4.302387, +4.317235] | mp:[+4.286657, +4.332965] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [0.8851895, 0.9556134] (Re_lo=0.8851895 <= 1), max|lam_{2..8}| <= 0.2461472 < 1 : FAIL <<<
+  [056/231] PASS  spec_t3b_scale_0_60_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 5.407e-16
+  Disk 1: ctr~=+0.4899260+0.0000000j | mp:|lam| in [0.4788962, 0.5009558] (r<=1.11e-02) | Arb:[0.4788962, 0.5009558]
+  Disk 2: ctr~=+0.4046646+0.0000000j | mp:|lam| in [0.3993781, 0.4099511] (r<=5.29e-03) | Arb:[0.3993781, 0.4099511]
+  Disk 3: ctr~=-0.1037561+0.0000000j | mp:|lam| in [0.0625756, 0.1449366] (r<=4.12e-02) | Arb:[0.0625756, 0.1449366]
+  Disk 4: ctr~=-0.0000947+0.0000000j | mp:|lam| in [0.0000000, 0.0026869] (r<=2.60e-03) | Arb:[0.0000000, 0.0026869]
+  Disk 5: ctr~=+0.0000208+0.0000000j | mp:|lam| in [0.0000000, 0.0057924] (r<=5.78e-03) | Arb:[0.0000000, 0.0057924]
+  Opening-time ray v1_cone[Ta2] in Arb:[+0.000000, +0.000000] | mp:[-0.000003, +0.000003] (NOT < 0) (ok=False)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+0.289367, +0.289485] | mp:[+0.289192, +0.289660] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [0.4788962, 0.5009558] (Re_lo=0.4788962 <= 1), max|lam_{2..8}| <= 0.4099511 < 1 : FAIL <<<
+  [057/231] PASS  spec_t3b_zero_ta2_row_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 9.122e-15
+  Disk 1: ctr~=+0.4899260+0.0000000j | mp:|lam| in [0.4805028, 0.4993493] (r<=9.43e-03) | Arb:[0.4805028, 0.4993493]
+  Disk 2: ctr~=+0.4046646+0.0000000j | mp:|lam| in [0.3991668, 0.4101624] (r<=5.50e-03) | Arb:[0.3991668, 0.4101624]
+  Disk 3: ctr~=-0.1037561+0.0000000j | mp:|lam| in [0.0764112, 0.1311011] (r<=2.74e-02) | Arb:[0.0764112, 0.1311011]
+  Disk 4: ctr~=-0.0000884+0.0000000j | mp:|lam| in [0.0000000, 0.0038037] (r<=3.72e-03) | Arb:[0.0000000, 0.0038037]
+  Disk 5: ctr~=+0.0000175+0.0000000j | mp:|lam| in [0.0000000, 0.0064482] (r<=6.44e-03) | Arb:[0.0000000, 0.0064482]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.435248, -0.435198] | mp:[-0.435386, -0.435059] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+3.055534, +3.056155] | mp:[+3.054322, +3.057367] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [0.4805028, 0.4993493] (Re_lo=0.4805028 <= 1), max|lam_{2..8}| <= 0.4101624 < 1 : FAIL <<<
+  [058/231] PASS  spec_t3b_zero_ta2_true_col_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.013e-14
+  Disk 1: ctr~=-1.5340024+0.0000000j | mp:|lam| in [1.4753158, 1.5926889] (r<=5.87e-02) | Arb:[1.4753158, 1.5926889]
+  Disk 2: ctr~=-0.4046646+0.0000000j | mp:|lam| in [0.3990838, 0.4102454] (r<=5.59e-03) | Arb:[0.3990838, 0.4102454]
+  Disk 3: ctr~=-0.3806233+0.0000000j | mp:|lam| in [0.3736565, 0.3875902] (r<=6.97e-03) | Arb:[0.3736565, 0.3875902]
+  Disk 4: ctr~=+0.0000818+0.0000000j | mp:|lam| in [0.0000000, 0.0972355] (r<=9.72e-02) | Arb:[0.0000000, 0.0972355]
+  Disk 5: ctr~=-0.0000076+0.0000000j | mp:|lam| in [0.0000000, 0.0955494] (r<=9.56e-02) | Arb:[0.0000000, 0.0955494]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.595424, -0.593768] | mp:[-0.596888, -0.592305] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+4.302387, +4.317235] | mp:[+4.286657, +4.332965] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [1.4753158, 1.5926889] (Re_lo=-1.5926889 <= 1), max|lam_{2..8}| <= 0.4102454 < 1 : FAIL <<<
+  [059/231] PASS  spec_t3b_negate_eig_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.013e-14
+  Disk 1: ctr~=+1.5340024+0.0000000j | mp:|lam| in [1.4753158, 1.5926889] (r<=5.87e-02) | Arb:[1.4753158, 1.5926889]
+  Disk 2: ctr~=+0.4046646+0.0000000j | mp:|lam| in [0.3990838, 0.4102454] (r<=5.59e-03) | Arb:[0.3990838, 0.4102454]
+  Disk 3: ctr~=+0.3806233+0.0000000j | mp:|lam| in [0.3736565, 0.3875902] (r<=6.97e-03) | Arb:[0.3736565, 0.3875902]
+  Disk 4: ctr~=-0.0000818+0.0000000j | mp:|lam| in [0.0000000, 0.0972355] (r<=9.72e-02) | Arb:[0.0000000, 0.0972355]
+  Disk 5: ctr~=+0.0000076+0.0000000j | mp:|lam| in [0.0000000, 0.0955494] (r<=9.56e-02) | Arb:[0.0000000, 0.0955494]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.595424, -0.593768] | mp:[-0.596888, -0.592305] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[-4.317235, -4.302387] | mp:[-4.332965, -4.286657] (NOT > 0) (ok=False)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [1.4753158, 1.5926889] (Re_lo=1.4753158 > 1), max|lam_{2..8}| <= 0.4102454 < 1 : FAIL <<<
+  [060/231] PASS  spec_t3b_flip_pre_uoff_sign_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 2.423e-14
+  Disk 1: ctr~=+1.5340024+0.0000000j | mp:|lam| in [0.0000000, 13.0093265] (r<=1.15e+01) | Arb:[0.0000000, 13.0093267]
+  Disk 2: ctr~=+0.4046646+0.0000000j | mp:|lam| in [0.0000000, 9.1899137] (r<=8.79e+00) | Arb:[0.0000000, 9.1899139]
+  Disk 3: ctr~=+0.3806233+0.0000000j | mp:|lam| in [0.0000000, 10.7871035] (r<=1.05e+01) | Arb:[0.0000000, 10.7871037]
+  Disk 4: ctr~=-0.0000818+0.0000000j | mp:|lam| in [0.0000000, 961.8397116] (r<=9.62e+02) | Arb:[0.0000000, 961.8397327]
+  Disk 5: ctr~=+0.0000076+0.0000000j | mp:|lam| in [0.0000000, 902.9782962] (r<=9.03e+02) | Arb:[0.0000000, 902.9783149]
+  [061/231] PASS  spec_t3b_inflate_rad_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.385e-14
+  Disk 1: ctr~=+0.8366394+0.0000000j | mp:|lam| in [0.8071908, 0.8660880] (r<=2.95e-02) | Arb:[0.8071908, 0.8660880]
+  Disk 2: ctr~=+0.1985796+0.0000000j | mp:|lam| in [0.1961524, 0.2010068] (r<=2.43e-03) | Arb:[0.1961524, 0.2010068]
+  Disk 3: ctr~=+0.1864416+0.0000000j | mp:|lam| in [0.1823502, 0.1905331] (r<=4.10e-03) | Arb:[0.1823502, 0.1905331]
+  Disk 4: ctr~=-0.0010311+0.0000000j | mp:|lam| in [0.0003603, 0.0017020] (r<=6.71e-04) | Arb:[0.0003603, 0.0017020]
+  Disk 5: ctr~=+0.0000078+0.0000000j | mp:|lam| in [0.0000000, 0.1924860] (r<=1.93e-01) | Arb:[0.0000000, 0.1924861]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.593647, -0.591349] | mp:[-0.598479, -0.586518] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+4.012118, +4.039896] | mp:[+3.952012, +4.100004] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [0.8071908, 0.8660880] (Re_lo=0.8071908 <= 1), max|lam_{2..8}| <= 0.2010068 < 1 : FAIL <<<
+  [062/231] PASS  spec_t3c1_scale_0_45_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 5.531e-15
+  Disk 1: ctr~=+0.5116798+0.0000000j | mp:|lam| in [0.4987038, 0.5246559] (r<=1.30e-02) | Arb:[0.4987038, 0.5246559]
+  Disk 2: ctr~=+0.4412880+0.0000000j | mp:|lam| in [0.4356383, 0.4469378] (r<=5.65e-03) | Arb:[0.4356383, 0.4469378]
+  Disk 3: ctr~=-0.1088959+0.0000000j | mp:|lam| in [0.0522217, 0.1655702] (r<=5.67e-02) | Arb:[0.0522217, 0.1655702]
+  Disk 4: ctr~=-0.0022914+0.0000000j | mp:|lam| in [0.0017500, 0.0028328] (r<=5.42e-04) | Arb:[0.0017500, 0.0028328]
+  Disk 5: ctr~=+0.0000061+0.0000000j | mp:|lam| in [0.0000000, 0.1725652] (r<=1.73e-01) | Arb:[0.0000000, 0.1725652]
+  Opening-time ray v1_cone[Ta2] in Arb:[+0.000000, +0.000000] | mp:[-0.000021, +0.000021] (NOT < 0) (ok=False)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+0.294012, +0.294755] | mp:[+0.291719, +0.297049] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [0.4987038, 0.5246559] (Re_lo=0.4987038 <= 1), max|lam_{2..8}| <= 0.4469378 < 1 : FAIL <<<
+  [063/231] PASS  spec_t3c1_zero_ta2_row_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 5.435e-15
+  Disk 1: ctr~=+0.5116798+0.0000000j | mp:|lam| in [0.5017505, 0.5216092] (r<=9.93e-03) | Arb:[0.5017505, 0.5216092]
+  Disk 2: ctr~=+0.4412880+0.0000000j | mp:|lam| in [0.4353118, 0.4472643] (r<=5.98e-03) | Arb:[0.4353118, 0.4472643]
+  Disk 3: ctr~=-0.1088959+0.0000000j | mp:|lam| in [0.0639603, 0.1538316] (r<=4.50e-02) | Arb:[0.0639603, 0.1538316]
+  Disk 4: ctr~=-0.0022914+0.0000000j | mp:|lam| in [0.0014842, 0.0030986] (r<=8.08e-04) | Arb:[0.0014842, 0.0030986]
+  Disk 5: ctr~=-0.0000219+0.0000000j | mp:|lam| in [0.0000000, 0.2321912] (r<=2.33e-01) | Arb:[0.0000000, 0.2321912]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.419480, -0.419144] | mp:[-0.421915, -0.416709] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+2.730850, +2.734493] | mp:[+2.709078, +2.756266] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [0.5017505, 0.5216092] (Re_lo=0.5017505 <= 1), max|lam_{2..8}| <= 0.4472643 < 1 : FAIL <<<
+  [064/231] PASS  spec_t3c1_zero_ta2_true_col_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.540e-14
+  Disk 1: ctr~=-1.8591987+0.0000000j | mp:|lam| in [1.7937574, 1.9246400] (r<=6.55e-02) | Arb:[1.7937574, 1.9246400]
+  Disk 2: ctr~=-0.4412880+0.0000000j | mp:|lam| in [0.4358944, 0.4466817] (r<=5.40e-03) | Arb:[0.4358944, 0.4466817]
+  Disk 3: ctr~=-0.4143148+0.0000000j | mp:|lam| in [0.4052228, 0.4234067] (r<=9.10e-03) | Arb:[0.4052228, 0.4234067]
+  Disk 4: ctr~=+0.0022914+0.0000000j | mp:|lam| in [0.0008007, 0.0037821] (r<=1.50e-03) | Arb:[0.0008007, 0.0037821]
+  Disk 5: ctr~=-0.0000172+0.0000000j | mp:|lam| in [0.0000000, 0.4277467] (r<=4.28e-01) | Arb:[0.0000000, 0.4277467]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.593647, -0.591349] | mp:[-0.598479, -0.586518] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+4.012118, +4.039896] | mp:[+3.952012, +4.100004] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [1.7937574, 1.9246400] (Re_lo=-1.9246400 <= 1), max|lam_{2..8}| <= 0.4466817 < 1 : FAIL <<<
+  [065/231] PASS  spec_t3c1_negate_eig_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.540e-14
+  Disk 1: ctr~=+1.8591987+0.0000000j | mp:|lam| in [1.7937574, 1.9246400] (r<=6.55e-02) | Arb:[1.7937574, 1.9246400]
+  Disk 2: ctr~=+0.4412880+0.0000000j | mp:|lam| in [0.4358944, 0.4466817] (r<=5.40e-03) | Arb:[0.4358944, 0.4466817]
+  Disk 3: ctr~=+0.4143148+0.0000000j | mp:|lam| in [0.4052228, 0.4234067] (r<=9.10e-03) | Arb:[0.4052228, 0.4234067]
+  Disk 4: ctr~=-0.0022914+0.0000000j | mp:|lam| in [0.0008007, 0.0037821] (r<=1.50e-03) | Arb:[0.0008007, 0.0037821]
+  Disk 5: ctr~=+0.0000172+0.0000000j | mp:|lam| in [0.0000000, 0.4277467] (r<=4.28e-01) | Arb:[0.0000000, 0.4277467]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.593647, -0.591349] | mp:[-0.598479, -0.586518] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[-4.039896, -4.012118] | mp:[-4.100004, -3.952012] (NOT > 0) (ok=False)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [1.7937574, 1.9246400] (Re_lo=1.7937574 > 1), max|lam_{2..8}| <= 0.4466817 < 1 : FAIL <<<
+  [066/231] PASS  spec_t3c1_flip_pre_uoff_sign_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): mut ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 2.315e-14
+  Disk 1: ctr~=+1.8591987+0.0000000j | mp:|lam| in [0.0000000, 17.2790994] (r<=1.55e+01) | Arb:[0.0000000, 17.2790996]
+  Disk 2: ctr~=+0.4412880+0.0000000j | mp:|lam| in [0.0000000, 17.0187154] (r<=1.66e+01) | Arb:[0.0000000, 17.0187156]
+  Disk 3: ctr~=+0.4143148+0.0000000j | mp:|lam| in [0.0000000, 13.9973246] (r<=1.36e+01) | Arb:[0.0000000, 13.9973248]
+  Disk 4: ctr~=-0.0022914+0.0000000j | mp:|lam| in [0.0000000, 12.0618546] (r<=1.21e+01) | Arb:[0.0000000, 12.0618550]
+  Disk 5: ctr~=+0.0000097+0.0000000j | mp:|lam| in [0.0000000, 1477.4225620] (r<=1.48e+03) | Arb:[0.0000000, 1477.4225810]
+  [067/231] PASS  spec_t3c1_inflate_rad_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): nopre ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 8.014e-15
+  Disk 1: ctr~=+2.2772591+0.0000000j | mp:|lam| in [2.1961490, 2.3583691] (r<=8.12e-02) | Arb:[2.1961490, 2.3583691]
+  Disk 2: ctr~=+0.4211805+0.0000000j | mp:|lam| in [0.4138232, 0.4285377] (r<=7.36e-03) | Arb:[0.4138232, 0.4285377]
+  Disk 3: ctr~=+0.3892753+0.0000000j | mp:|lam| in [0.3804348, 0.3981157] (r<=8.85e-03) | Arb:[0.3804348, 0.3981157]
+  Disk 4: ctr~=-0.0270023+0.0000000j | mp:|lam| in [0.0266869, 0.0273178] (r<=3.16e-04) | Arb:[0.0266869, 0.0273178]
+  Disk 5: ctr~=+0.0000068+0.0000000j | mp:|lam| in [0.0000000, 0.4301881] (r<=4.31e-01) | Arb:[0.0000000, 0.4301881]
+  [068/231] PASS  spec_t3a_missing_pre_uoff_fails
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): arb_flip_pre ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.771e-14
+  Disk 1: ctr~=+2.2772596+0.0000000j | mp:|lam| in [2.1944686, 2.3600507] (r<=8.28e-02) | Arb:[2.1944686, 2.3600507]
+  Disk 2: ctr~=+0.4211805+0.0000000j | mp:|lam| in [0.4125855, 0.4297754] (r<=8.60e-03) | Arb:[0.4125855, 0.4297754]
+  Disk 3: ctr~=+0.3892753+0.0000000j | mp:|lam| in [0.3791249, 0.3994257] (r<=1.02e-02) | Arb:[0.3791249, 0.3994257]
+  Disk 4: ctr~=-0.0270024+0.0000000j | mp:|lam| in [0.0265997, 0.0274051] (r<=4.03e-04) | Arb:[0.0265997, 0.0274051]
+  Disk 5: ctr~=+0.0000068+0.0000000j | mp:|lam| in [0.0000000, 0.5898482] (r<=5.90e-01) | Arb:[0.0000000, 0.5898482]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.595006, -0.592698] | mp:[-0.599858, -0.587846] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[-3.797134, -3.770252] | mp:[-3.861987, -3.705401] (NOT > 0) (ok=False)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [2.1944686, 2.3600507] (Re_lo=2.1944686 > 1), max|lam_{2..8}| <= 0.5898482 < 1 : FAIL <<<
+  [069/231] PASS  spec_t3a_flipped_pre_uoff_caught_by_mpmath_and_arb
+
+=== ALL 4 BOULIGAND SUBDIFFERENTIAL PIECES AT DB=0.22 [1.28, 1.72] (160-BIT ARB + 50-DIGIT mpmath.iv) ===
+  Exact certificate box 4D Krawczyk deriv ||I-A(I-J4)||_w <= 0.003102 (Arb) / 0.003102 (mp) | normalized inclusion <= 0.005744 (Arb) / 0.005744 (mp) < 1 -> PASS
+  Common Lyapunov norm ||J_same_stay||_P <= 1.0078332 (Arb 160b) / 1.0075301 (mpmath.iv 50d) : FAIL (>= 1)
+  [070/231] PASS  cones_t3c2_scale_1_15_fails
+
+=== ALL 4 BOULIGAND SUBDIFFERENTIAL PIECES AT DB=0.22 [1.28, 1.72] (160-BIT ARB + 50-DIGIT mpmath.iv) ===
+  Exact certificate box 4D Krawczyk deriv ||I-A(I-J4)||_w <= 0.003102 (Arb) / 0.003102 (mp) | normalized inclusion <= 0.005744 (Arb) / 0.005744 (mp) < 1 -> PASS
+  Common Lyapunov norm ||J_same_stay||_P <= 1.8302394 (Arb 160b) / 1.8302114 (mpmath.iv 50d) : FAIL (>= 1)
+  [071/231] PASS  cones_t3c2_bad_cholesky_L_fails
+
+=== ALL 4 BOULIGAND SUBDIFFERENTIAL PIECES AT DB=0.22 [1.28, 1.72] (160-BIT ARB + 50-DIGIT mpmath.iv) ===
+  Exact certificate box 4D Krawczyk deriv ||I-A(I-J4)||_w <= 0.003102 (Arb) / 0.003102 (mp) | normalized inclusion <= 0.005744 (Arb) / 0.005744 (mp) < 1 -> PASS
+  Common Lyapunov norm ||J_same_stay||_P <= 23.1575547 (Arb 160b) / 22.7084295 (mpmath.iv 50d) : FAIL (>= 1)
+  [072/231] PASS  cones_t3c2_inflate_J_fails
+  [073/231] PASS  cones_t3c2_wrong_cpp_overlap_fails
+
+=== ALL 4 BOULIGAND SUBDIFFERENTIAL PIECES AT DB=0.22 [1.28, 1.72] (160-BIT ARB + 50-DIGIT mpmath.iv) ===
+  Exact certificate box 4D Krawczyk deriv ||I-A(I-J4)||_w <= 0.003102 (Arb) / 0.003102 (mp) | normalized inclusion <= 0.005744 (Arb) / 0.005744 (mp) < 1 -> PASS
+  [074/231] PASS  cones_t3c2_singular_Q_override_raises_verification_error
+  [075/231] PASS  cones_t3c2_shifted_cert_center_fails
+  [076/231] PASS  arb_itinerary_t2_drop_arc2_fails
+  [077/231] PASS  arb_itinerary_t2_bad_terminal_thr_5000001_fails
+  [078/231] PASS  arb_exact_rat_t1a_170_plus_1e_16_fails
+  [079/231] PASS  arb_exact_rat_t2_5_plus_1e_31_fails
+  [080/231] PASS  arb_exact_rat_t1a_inadmissible_comp_075_fails
+  [081/231] PASS  arb_exact_rat_t1a_unknown_law_fails
+  [082/231] PASS  arb_exact_rat_t2_simultaneous_uoff_true_fails
+  [083/231] PASS  arb_t2_period_mult_1_fails
+
+=== CROSS-VERIFIER INTERVAL & 448+256 JACOBIAN OVERLAP CHECK (C++17 vs 128-BIT ARB) ===
+  T1A  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[604.342559,604.342799] vs Arb T=[604.342407,604.342988]
+  T1B  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[600.286300,600.286537] vs Arb T=[600.286132,600.286576]
+  T2   : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[610.667816,610.668040] vs Arb T=[610.667724,610.668030]
+  T3A  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=True | C++ T=[598.072296,598.072516] vs Arb T=[598.072204,598.072602]
+  T3B  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=True | C++ T=[632.113922,632.114049] vs Arb T=[632.113830,632.114106]
+  T3C-1: T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=True | C++ T=[586.005142,586.005383] vs Arb T=[586.005065,586.005402]
+  [084/231] PASS  arb_overlap_missing_t3c2_jpre_fails
+  [085/231] PASS  arb_overlap_nan_interval_fails
+  [086/231] PASS  arb_overlap_reversed_interval_fails
+  [087/231] PASS  arb_cli_missing_cpp_summary_fails
+  [088/231] PASS  arb_cli_missing_t3c2_jpre_fails
+  [089/231] PASS  arb_cli_nan_jacobian_entry_fails
+
+================================================================================
+INDEPENDENT ARB REPLICATION (12.5s): bad_ctr
+================================================================================
+  Doubled Half-Return Enclosure 2*tau(B) T* in [610.66772460, 610.66812134] s
+  Global Rigorous P(t) in [1.35550378, 1.59695374] bar | min_other_guard >= 5.5503e-02
+  Rigorous Power W_bar in [13048.0834, 13051.2312] W
+  Closed-valve min(Tw-Te) >= 4.163691 K | D0=[141.9883,142.1580], D1=[141.9883,142.1580] | mr0*=[1.5457e-62,1.8314e-62]
+  Krawczyk ||I - A(I-J)||_w <= 0.000111 -> FAIL
+  Arb Gershgorin: lam_1 in [1.0625641, 1.1427083] > 1, max|lam_{2..8}| <= 0.4371375 < 1 -> PASS
+  [090/231] PASS  arb_ode_t2_bad_center_fails
+  [091/231] PASS  arb_ode_t3c1_bad_guard_fails
+  [092/231] PASS  pi_positive_control_hyst_t3a_diverges
+  [093/231] PASS  pi_two_clock_small_offset_syncs
+  [094/231] PASS  lean_zero_sorry_admit_native_decide_float
+  [095/231] PASS  lean_axioms_strict_standard_three_only
+  [096/231] PASS  lean_axioms_duplicate_detector_works
+  [097/231] PASS  lean_axioms_bad_axiom_detector_works
+  [098/231] PASS  lean_axioms_missing_theorem_detector_works
+  [099/231] PASS  lean_kernel_leanchecker_receipt_pass
+  [100/231] PASS  lean_kernel_nanoda_receipt_pass
+  [101/231] PASS  lean_kernel_conron_receipt_pass
+  [102/231] PASS  ast_zero_assert_in_all_python_files
+  [103/231] PASS  ast_zero_broad_except_in_all_python_files
+  [104/231] PASS  bundle_zero_symlinks
+  [105/231] PASS  bundle_zero_lake_olean_pycache
+  [106/231] PASS  bundle_size_under_10mb
+  [107/231] PASS  bundle_release_wide_hygiene_zero_self_exemption
+  [108/231] PASS  pdf_creation_date_2026_12_25_and_raw_bytes_clean
+  [109/231] PASS  pdf_100pct_flate_streams_clean
+  [110/231] PASS  pdf_flate_scanner_catches_injected_sentinel
+  [111/231] PASS  manifest_exact_inventory_and_zero_nested_sha
+  [112/231] PASS  manifest_inventory_catches_unlisted_duplicate_nested_and_1byte_tamper
+  [113/231] PASS  table_fidelity_readme_full
+  [114/231] PASS  table_fidelity_paper_tab_master_full
+  [115/231] PASS  table_fidelity_paper_tab_itinerary_full
+  [116/231] PASS  table_fidelity_paper_tab_pi_full
+  [117/231] PASS  table_audit_catches_mutated_spectrum_095699_to_011000
+  [118/231] PASS  table_audit_catches_mutated_itinerary_mode
+  [119/231] PASS  table_audit_catches_mutated_pi_comp_39_6_to_0_0
+  [120/231] PASS  disclosure_present_authors_md
+  [121/231] PASS  disclosure_present_readme_md
+  [122/231] PASS  disclosure_present_paper_tex
+  [123/231] PASS  citation_cff_v1_author_orcid_mit
+  [124/231] PASS  receipts_lean_and_pdf_2of2_present
+  [125/231] PASS  cpp_cert_t2_repeated_6arc_fails
+  [126/231] PASS  arb_itinerary_t2_repeated_6arc_fails
+
+================================================================================
+INDEPENDENT ARB REPLICATION (11.8s): 2x_mref
+================================================================================
+  Doubled Half-Return Enclosure 2*tau(B) T* in [610.66772460, 610.66802979] s
+  Global Rigorous P(t) in [1.34674698, 1.56958881] bar | min_other_guard >= 4.6746e-02
+  Rigorous Power W_bar in [25898.0599, 25904.3874] W
+  Closed-valve min(Tw-Te) >= 4.341463 K | D0=[144.8841,145.0524], D1=[144.8841,145.0524] | mr0*=[1.6976e-63,2.0085e-63]
+  Krawczyk ||I - A(I-J)||_w <= 0.000100 -> PASS
+  Arb Gershgorin: lam_1 in [1.0728793, 1.1227058] > 1, max|lam_{2..8}| <= 0.4372070 < 1 -> PASS
+  [127/231] PASS  cpp_and_arb_mref_max_2x_mass_linearity
+  [128/231] PASS  cpp_param_mref_max_zero_fails
+  [129/231] PASS  arb_param_mref_max_zero_fails
+  [130/231] PASS  cpp_proved_exp_iv_encloses_arb_across_range
+  [131/231] PASS  t3c2_dual_backend_4d_krawczyk_deriv_and_inclusion_verified
+  [132/231] PASS  cpp_cert_t2_period_mult_4294967298_fails
+  [133/231] PASS  cpp_cert_t2_u0_4294967297_fails
+  [134/231] PASS  cpp_cert_t2_null_center_fails
+  [135/231] PASS  cpp_cert_duplicate_json_key_fails
+  [136/231] PASS  cpp_cert_escaped_unicode_duplicate_key_fails
+  [137/231] PASS  arb_cert_escaped_unicode_duplicate_key_fails
+
+=== CROSS-VERIFIER INTERVAL & 448+256 JACOBIAN OVERLAP CHECK (C++17 vs 128-BIT ARB) ===
+  [138/231] PASS  arb_overlap_rejects_cpp_pass_false
+  [139/231] PASS  arb_overlap_rejects_cpp_meta_all_pass_false
+
+=== CROSS-VERIFIER INTERVAL & 448+256 JACOBIAN OVERLAP CHECK (C++17 vs 128-BIT ARB) ===
+  T1A  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[604.342559,604.342799] vs Arb T=[604.342407,604.342988]
+  T1B  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[600.286300,600.286537] vs Arb T=[600.286132,600.286576]
+  [140/231] PASS  arb_overlap_rejects_cpp_altered_center
+
+=== CROSS-VERIFIER INTERVAL & 448+256 JACOBIAN OVERLAP CHECK (C++17 vs 128-BIT ARB) ===
+  T1A  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[604.342559,604.342799] vs Arb T=[604.342407,604.342988]
+  T1B  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[600.286300,600.286537] vs Arb T=[600.286132,600.286576]
+  [141/231] PASS  arb_overlap_rejects_cpp_zero_rad
+
+=== CROSS-VERIFIER INTERVAL & 448+256 JACOBIAN OVERLAP CHECK (C++17 vs 128-BIT ARB) ===
+  [142/231] PASS  arb_overlap_rejects_cpp_krawczyk_norm_7
+
+=== CROSS-VERIFIER INTERVAL & 448+256 JACOBIAN OVERLAP CHECK (C++17 vs 128-BIT ARB) ===
+  [143/231] PASS  arb_overlap_rejects_cpp_zero_decay
+
+=== CROSS-VERIFIER INTERVAL & 448+256 JACOBIAN OVERLAP CHECK (C++17 vs 128-BIT ARB) ===
+  T1A  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[604.342559,604.342799] vs Arb T=[604.342407,604.342988]
+  T1B  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[600.286300,600.286537] vs Arb T=[600.286132,600.286576]
+  [144/231] PASS  arb_overlap_rejects_cpp_changed_inactive_threshold_t2_plow_134
+  [145/231] PASS  arb_overlap_rejects_cpp_cert_sha256_mismatch
+  [146/231] PASS  arb_overlap_rejects_cpp_extra_theorem_id
+  [147/231] PASS  cpp_and_arb_exact_rational_directed_fmt_verified
+  [148/231] PASS  arb_cli_cones_scoped_banner_not_global
+  [149/231] PASS  arb_to_mp_iv_live_852_runtime_transfers_verified
+  [150/231] PASS  manifest_inventory_catches_nested_exact_manifest_basename
+  [151/231] PASS  manifest_inventory_catches_nested_symlink_manifest
+  [152/231] PASS  cpp_failed_empty_itinerary_writes_valid_json
+  [153/231] PASS  cpp_test_exp_rejects_malformed_inputs
+  [154/231] PASS  hygiene_catches_standalone_exclaimed_review_label
+  [155/231] PASS  table_audit_catches_readme_t2_nonlead_043720_to_000001
+  [156/231] PASS  table_audit_catches_readme_t2_taue_131_301_to_200_201
+  [157/231] PASS  table_audit_catches_readme_t1a_freq_23_8_to_999_9
+  [158/231] PASS  table_audit_catches_readme_t1a_thr_130_to_530
+  [159/231] PASS  table_audit_catches_pi_max_312e9_to_990e5
+  [160/231] PASS  table_audit_catches_pi_max_622628_to_611000
+  [161/231] PASS  table_audit_catches_master_rho_sci_suffix_1e_3
+  [162/231] PASS  table_audit_catches_readme_db_022_to_099
+  [163/231] PASS  table_audit_catches_readme_8_to_99_switches
+  [164/231] PASS  table_audit_catches_readme_t2_central_6545_to_9999
+  [165/231] PASS  table_audit_catches_readme_krawczyk_003102_to_000001
+  [166/231] PASS  table_audit_catches_readme_extra_conflicting_thresholds
+  [167/231] PASS  table_audit_catches_master_duplicate_conflicting_row
+  [168/231] PASS  table_audit_catches_itinerary_duplicate_conflicting_row
+  [169/231] PASS  table_audit_catches_pi_622628_to_622629
+  [170/231] PASS  table_audit_catches_pi_312e9_to_314e9
+  [171/231] PASS  table_audit_catches_itinerary_slope_6864_to_6810
+  [172/231] PASS  table_audit_catches_readme_neg_sw_hr
+  [173/231] PASS  table_audit_catches_readme_db_022e2
+  [174/231] PASS  table_audit_catches_readme_period_e_3_suffix
+  [175/231] PASS  table_audit_catches_readme_rho_lt_1e_3
+  [176/231] PASS  table_audit_catches_readme_stages_0_51_100
+  [177/231] PASS  table_audit_catches_readme_all_9_cones
+  [178/231] PASS  table_audit_catches_readme_stable_to_unstable
+  [179/231] PASS  table_audit_catches_readme_3lvl_to_2lvl
+  [180/231] PASS  table_audit_catches_readme_dup_unbold_row
+  [181/231] PASS  table_audit_catches_master_dup_textbf_row
+  [182/231] PASS  table_audit_catches_pi_dup_nospace_row
+  [183/231] PASS  table_audit_catches_readme_t2_central_6547
+  [184/231] PASS  table_audit_catches_itinerary_slope_strict_half_ulp
+  [185/231] PASS  manifest_inventory_rejects_symlink_before_hashing
+  [186/231] PASS  cpp_zero_theorems_fresh_and_prepopulated_valid_json
+  [187/231] PASS  cpp_json_rejects_leading_plus_and_leading_zero
+  [188/231] PASS  cpp_json_escapes_quote_in_guard_name_valid_output
+  [189/231] PASS  cpp_and_arb_reject_duplicate_theorem_id_and_meta
+  [190/231] PASS  arb_and_mp_subnormal_directed_f64_conversion_verified
+  [191/231] PASS  cpp_and_arb_sci_zero_digits_99_9999_tight
+  [192/231] PASS  cpp_rejects_nul_truncated_meta_and_dup_ids
+  [193/231] PASS  cpp_json_rejects_rfc8259_non_ws_vt_and_ff
+  [194/231] PASS  cpp_test_helpers_accept_subnormal_5e_324
+  [195/231] PASS  manifest_inventory_rejects_comment_and_nonhex_digests
+  [196/231] PASS  manifest_inventory_rejects_unreadable_dir_and_symlink_root
+  [197/231] PASS  table_audit_catches_readme_8th_pipeless_row
+  [198/231] PASS  table_audit_catches_master_extra_row_before_midrule
+  [199/231] PASS  table_audit_catches_master_bar_to_mpa
+  [200/231] PASS  table_audit_catches_itinerary_8_to_81_switches
+  [201/231] PASS  table_audit_catches_pi_60s_to_30s_rack_clock
+  [202/231] PASS  table_audit_catches_readme_t2_displayed_false_subset
+  [203/231] PASS  table_audit_catches_readme_t3b_displayed_false_gt
+  [204/231] PASS  table_audit_catches_tex_t3c2_displayed_incl_ge_1
+  [205/231] PASS  table_audit_catches_pi_malformed_comma_3_9_6
+  [206/231] PASS  table_audit_catches_pi_inexact_offset_1e_4_plus_9e_13
+  [207/231] PASS  lean_axioms_rejects_extra_15th_and_no_axiom_dup
+  [208/231] PASS  table_audit_catches_t3c2_4cone_lt_0
+  [209/231] PASS  table_audit_catches_t3c2_deriv_extra_10_m2
+  [210/231] PASS  table_audit_catches_extra_inline_tabular_all_3_tables
+  [211/231] PASS  table_audit_catches_readme_hash_prefixed_8th_row
+  [212/231] PASS  manifest_inventory_rejects_tab_only_and_u2028_lines
+  [213/231] PASS  verify_all_rejects_symlink_root_trailing_dot_alias
+  [214/231] PASS  lean_axioms_rejects_empty_and_duplicate_axiom_fields
+  [215/231] PASS  table_audit_catches_pi_programming_sci_3_02e_9
+  [216/231] PASS  cpp_t2_direct_4arc_ordinary_closure_contained_in_doubled_half
+  [217/231] PASS  table_audit_catches_commented_4cone_above_false_lt_0
+  [218/231] PASS  table_audit_catches_commented_deriv_above_extra_10_m2
+  [219/231] PASS  table_audit_catches_master_colspec_minus_injection
+  [220/231] PASS  table_audit_catches_readme_nbsp_hash_8th_row
+  [221/231] PASS  table_audit_catches_centers_duplicate_t2_row
+  [222/231] PASS  manifest_inventory_rejects_reordered_manifest_digest
+  [223/231] PASS  expect_fail_rejects_unrelated_runtime_error
+  [224/231] PASS  verify_all_rejects_symlink_root_dotdot_alias
+  [225/231] PASS  verify_all_rejects_symlink_dir_dotdot_other_dir
+  [226/231] PASS  table_audit_catches_readme_html_comment_hiding
+  [227/231] PASS  table_audit_catches_tex_macro_redef_let_def
+  [228/231] PASS  table_audit_catches_tex_comment_escape_join_and_cr
+  [229/231] PASS  arb_json_rejects_nonfinite_surrogate_and_str_bool_center
+  [230/231] PASS  table_audit_catches_readme_direct_t2_and_pi_excursion_tamper
+Unmodified C++17 binary SHA-256 (POST): 7c08aadfb068a746a6efabfd84e74161ef8ac116dc9a061afb7300641c99fd72
+  [231/231] PASS  cpp_bin_sha256_immutable_after_all_tampers
+
+=== IMMUTABLE-BINARY ADVERSARIAL TAMPER & HYGIENE SUITE: 231/231 PASS (100%) ===

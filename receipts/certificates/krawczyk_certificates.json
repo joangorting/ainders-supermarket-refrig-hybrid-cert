@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "description": "Round-trip exact IEEE-754 Krawczyk centers, radii, rational physical parameters, and hybrid itineraries for all seven ECC 2007 Day plant theorems.",
+  "parameters": {
+    "M_goods": [200, 1],
+    "Cp_goods": [1000, 1],
+    "UA_ga": [300, 1],
+    "M_wall": [260, 1],
+    "Cp_wall": [385, 1],
+    "UA_aw": [500, 1],
+    "M_air": [50, 1],
+    "Cp_air": [1000, 1],
+    "UA_wr_max": [4000, 1],
+    "M_ref_max": [1, 1],
+    "tau_fill": [40, 1],
+    "V_suc": [5, 1],
+    "V_sl": [8, 100],
+    "eta_vol": [81, 100],
+    "Q_airload": [3000, 1],
+    "m_ref_const": [2, 10],
+    "c_Te2": [-43544, 10000],
+    "c_Te1": [292240, 10000],
+    "c_Te0": [-512005, 10000],
+    "c_dh2": [2170, 1],
+    "c_dh1": [-17040, 1],
+    "c_dh0": [229880, 1],
+    "c_rh1": [46073, 10000],
+    "c_rh0": [3798, 10000],
+    "c_dr3": [-329, 10000],
+    "c_dr2": [2161, 10000],
+    "c_dr1": [-4742, 10000],
+    "c_dr0": [54817, 10000],
+    "c_fp3": [2650, 1],
+    "c_fp2": [-43460, 1],
+    "c_fp1": [249230, 1],
+    "c_fp0": [121890, 1]
+  },
+  "theorems": [
+    {
+      "id": "T1A",
+      "title": "THEOREM T1A: 3-LEVEL MIDPOINT HYSTERESIS [1.30, 1.50, 1.70] ASYMMETRIC ATTRACTOR",
+      "kind": "orbit_8d",
+      "j_file": "J_t1a_3lvl.txt",
+      "h_step": [1, 32],
+      "swap_at_end": false,
+      "period_mult": 1,
+      "law": {"type": "3lvl_mid", "P_low": [130, 100], "P_mid": [150, 100], "P_high": [170, 100]},
+      "center": [
+        1.40322343669541350e+00,
+        2.28734133738396705e+00,
+        1.82698825414439048e+00,
+        0.00000000000000000e+00,
+        2.01693692907172073e+00,
+        2.96876044218471913e-01,
+        3.88282643392788440e+00,
+        0.00000000000000000e+00
+      ],
+      "rad": [2.0e-08, 2.0e-08, 2.0e-08, 2.0e-08, 2.0e-08, 2.0e-08, 2.0e-08, 2.0e-08],
+      "arcs": [
+        {"u0": 1, "u1": 0, "c": [1, 2], "u0_next": 0, "u1_next": 0, "c_next": [1, 2], "guard_name": "u0_off",  "guard_idx": 3, "guard_val": [2, 1],     "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 2], "u0_next": 0, "u1_next": 1, "c_next": [1, 2], "guard_name": "u1_on",   "guard_idx": 7, "guard_val": [5, 1],     "guard_dir": 1,  "simultaneous_u_off": false},
+        {"u0": 0, "u1": 1, "c": [1, 2], "u0_next": 0, "u1_next": 1, "c_next": [1, 1], "guard_name": "c_100",   "guard_idx": 0, "guard_val": [170, 100], "guard_dir": 1,  "simultaneous_u_off": false},
+        {"u0": 0, "u1": 1, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 1], "guard_name": "u1_off",  "guard_idx": 7, "guard_val": [2, 1],     "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 2], "guard_name": "c_50_dn", "guard_idx": 0, "guard_val": [150, 100], "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 2], "u0_next": 0, "u1_next": 0, "c_next": [0, 1], "guard_name": "c_0",     "guard_idx": 0, "guard_val": [130, 100], "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [0, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 2], "guard_name": "c_50_up", "guard_idx": 0, "guard_val": [150, 100], "guard_dir": 1,  "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 2], "u0_next": 1, "u1_next": 0, "c_next": [1, 2], "guard_name": "u0_on",   "guard_idx": 3, "guard_val": [5, 1],     "guard_dir": 1,  "simultaneous_u_off": false}
+      ]
+    },
+    {
+      "id": "T1B",
+      "title": "THEOREM T1B: 2-LEVEL DEADBAND [1.30, 1.70] ASYMMETRIC ATTRACTOR",
+      "kind": "orbit_8d",
+      "j_file": "J_t1b_2lvl.txt",
+      "h_step": [1, 32],
+      "swap_at_end": false,
+      "period_mult": 1,
+      "law": {"type": "2lvl", "P_low": [130, 100], "P_mid": [150, 100], "P_high": [170, 100]},
+      "center": [
+        1.38316883691515335e+00,
+        2.32919828371087556e+00,
+        1.80661505083498564e+00,
+        0.00000000000000000e+00,
+        2.41115417605407423e+00,
+        -4.48139005367385224e+00,
+        4.63753329089064348e+00,
+        5.45224138995605845e-01
+      ],
+      "rad": [2.0e-08, 2.0e-08, 2.0e-08, 2.0e-08, 2.0e-08, 3.0e-07, 1.0e-07, 2.0e-08],
+      "arcs": [
+        {"u0": 1, "u1": 1, "c": [1, 2], "u0_next": 1, "u1_next": 0, "c_next": [1, 2], "guard_name": "u1_off", "guard_idx": 7, "guard_val": [2, 1],     "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 1, "u1": 0, "c": [1, 2], "u0_next": 1, "u1_next": 0, "c_next": [1, 1], "guard_name": "c_100",  "guard_idx": 0, "guard_val": [170, 100], "guard_dir": 1,  "simultaneous_u_off": false},
+        {"u0": 1, "u1": 0, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 1], "guard_name": "u0_off", "guard_idx": 3, "guard_val": [2, 1],     "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 2], "guard_name": "c_50",   "guard_idx": 0, "guard_val": [130, 100], "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 2], "u0_next": 0, "u1_next": 1, "c_next": [1, 2], "guard_name": "u1_on",  "guard_idx": 7, "guard_val": [5, 1],     "guard_dir": 1,  "simultaneous_u_off": false},
+        {"u0": 0, "u1": 1, "c": [1, 2], "u0_next": 1, "u1_next": 1, "c_next": [1, 2], "guard_name": "u0_on",  "guard_idx": 3, "guard_val": [5, 1],     "guard_dir": 1,  "simultaneous_u_off": false}
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "THEOREM T2: ANTI-PHASE SADDLE (ZERO COMPRESSOR SWITCHES UNDER 3-LVL & 2-LVL [1.30, 1.70])",
+      "kind": "orbit_8d",
+      "j_file": "J_t2_anti.txt",
+      "h_step": [1, 16],
+      "swap_at_end": true,
+      "period_mult": 2,
+      "law": {"type": "3lvl_mid", "P_low": [130, 100], "P_mid": [150, 100], "P_high": [170, 100]},
+      "center": [
+        1.34712710484181941e+00,
+        2.24714135481003963e+00,
+        1.84655472094270756e+00,
+        0.00000000000000000e+00,
+        1.71083656327340106e+00,
+        -4.16182127300117166e+00,
+        8.53950065537315672e-01,
+        1.44617266452487688e-20
+      ],
+      "rad": [1.0e-07, 1.0e-07, 1.0e-07, 1.0e-07, 1.0e-07, 1.0e-07, 1.0e-07, 1.0e-07],
+      "arcs": [
+        {"u0": 1, "u1": 0, "c": [1, 2], "u0_next": 0, "u1_next": 0, "c_next": [1, 2], "guard_name": "u0_off", "guard_idx": 3, "guard_val": [2, 1], "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 2], "u0_next": 0, "u1_next": 1, "c_next": [1, 2], "guard_name": "u1_on",  "guard_idx": 7, "guard_val": [5, 1], "guard_dir": 1,  "simultaneous_u_off": false}
+      ]
+    },
+    {
+      "id": "T3A",
+      "title": "THEOREM T3A: 3-LEVEL ECC 2007 [1.30, 1.50, 1.70] SYNC INSTABILITY (BOULIGAND J+)",
+      "kind": "sync_4d",
+      "j_file": "J_t3a_sync_3lvl.txt",
+      "j_pre_file": "J_pre_uoff_t3a.txt",
+      "h_step": [1, 32],
+      "c_init": [1, 2],
+      "law": {"type": "3lvl_mid", "P_low": [130, 100], "P_mid": [150, 100], "P_high": [170, 100]},
+      "center": [
+        1.34955212368445143e+00,
+        2.33029835319170076e+00,
+        1.80607553229008322e+00,
+        0.00000000000000000e+00
+      ],
+      "rad": [1.0e-07, 1.0e-07, 1.0e-07, 1.0e-07],
+      "arcs": [
+        {"u0": 1, "u1": 1, "c": [1, 2], "u0_next": 1, "u1_next": 1, "c_next": [1, 1], "guard_name": "c_100",   "guard_idx": 0, "guard_val": [170, 100], "guard_dir": 1,  "simultaneous_u_off": false},
+        {"u0": 1, "u1": 1, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 1], "guard_name": "u0_off",  "guard_idx": 3, "guard_val": [2, 1],     "guard_dir": -1, "simultaneous_u_off": true},
+        {"u0": 0, "u1": 0, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 2], "guard_name": "c_50_dn", "guard_idx": 0, "guard_val": [150, 100], "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 2], "u0_next": 0, "u1_next": 0, "c_next": [0, 1], "guard_name": "c_0",     "guard_idx": 0, "guard_val": [130, 100], "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [0, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 2], "guard_name": "c_50_up", "guard_idx": 0, "guard_val": [150, 100], "guard_dir": 1,  "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 2], "u0_next": 1, "u1_next": 1, "c_next": [1, 2], "guard_name": "u0_on",   "guard_idx": 3, "guard_val": [5, 1],     "guard_dir": 1,  "simultaneous_u_off": false}
+      ]
+    },
+    {
+      "id": "T3B",
+      "title": "THEOREM T3B: 3-LEVEL MIDPOINT HYSTERESIS [1.25, 1.35, 1.45] DAY SYNC INSTABILITY",
+      "kind": "sync_4d",
+      "j_file": "J_t3b_sync_danfoss.txt",
+      "j_pre_file": "J_pre_uoff_t3b.txt",
+      "h_step": [1, 32],
+      "c_init": [1, 2],
+      "law": {"type": "3lvl_mid", "P_low": [125, 100], "P_mid": [135, 100], "P_high": [145, 100]},
+      "center": [
+        1.26176916837907815e+00,
+        2.13995913917865899e+00,
+        1.89870314729292722e+00,
+        0.00000000000000000e+00
+      ],
+      "rad": [1.0e-07, 1.0e-07, 1.0e-07, 1.0e-07],
+      "arcs": [
+        {"u0": 1, "u1": 1, "c": [1, 2], "u0_next": 1, "u1_next": 1, "c_next": [1, 1], "guard_name": "c_100",   "guard_idx": 0, "guard_val": [145, 100], "guard_dir": 1,  "simultaneous_u_off": false},
+        {"u0": 1, "u1": 1, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 1], "guard_name": "u0_off",  "guard_idx": 3, "guard_val": [2, 1],     "guard_dir": -1, "simultaneous_u_off": true},
+        {"u0": 0, "u1": 0, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 2], "guard_name": "c_50_dn", "guard_idx": 0, "guard_val": [135, 100], "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 2], "u0_next": 1, "u1_next": 1, "c_next": [1, 2], "guard_name": "u0_on",   "guard_idx": 3, "guard_val": [5, 1],     "guard_dir": 1,  "simultaneous_u_off": false}
+      ]
+    },
+    {
+      "id": "T3C-1",
+      "title": "THEOREM T3C-1: 2-LEVEL DB=0.20 [1.30, 1.70] SYNC INSTABILITY (BOULIGAND J+)",
+      "kind": "sync_4d",
+      "j_file": "J_t3c_sync_db20.txt",
+      "j_pre_file": "J_pre_uoff_t3c1.txt",
+      "h_step": [1, 32],
+      "c_init": [1, 2],
+      "law": {"type": "2lvl", "P_low": [130, 100], "P_mid": [150, 100], "P_high": [170, 100]},
+      "center": [
+        1.26018589548511373e+00,
+        2.37316328291856760e+00,
+        1.78519083416128987e+00,
+        0.00000000000000000e+00
+      ],
+      "rad": [1.0e-07, 1.0e-07, 1.0e-07, 1.0e-07],
+      "arcs": [
+        {"u0": 1, "u1": 1, "c": [1, 2], "u0_next": 1, "u1_next": 1, "c_next": [1, 1], "guard_name": "c_100",  "guard_idx": 0, "guard_val": [170, 100], "guard_dir": 1,  "simultaneous_u_off": false},
+        {"u0": 1, "u1": 1, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 1], "guard_name": "u0_off", "guard_idx": 3, "guard_val": [2, 1],     "guard_dir": -1, "simultaneous_u_off": true},
+        {"u0": 0, "u1": 0, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 2], "guard_name": "c_50",   "guard_idx": 0, "guard_val": [130, 100], "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 2], "u0_next": 1, "u1_next": 1, "c_next": [1, 2], "guard_name": "u0_on",  "guard_idx": 3, "guard_val": [5, 1],     "guard_dir": 1,  "simultaneous_u_off": false}
+      ]
+    },
+    {
+      "id": "T3C-2",
+      "title": "THEOREM T3C-2: 2-LEVEL DB=0.22 [1.28, 1.72] SYNC STABILITY (BOULIGAND J+)",
+      "kind": "sync_4d",
+      "j_file": "J_t3c_sync_db22.txt",
+      "j_pre_file": "J_pre_uoff_t3c2.txt",
+      "h_step": [1, 32],
+      "c_init": [1, 2],
+      "law": {"type": "2lvl", "P_low": [128, 100], "P_mid": [150, 100], "P_high": [172, 100]},
+      "center": [
+        1.25899282199767848e+00,
+        2.40495077712260308e+00,
+        1.76969964666690949e+00,
+        0.00000000000000000e+00
+      ],
+      "rad": [1.0e-07, 1.0e-07, 1.0e-07, 1.0e-07],
+      "arcs": [
+        {"u0": 1, "u1": 1, "c": [1, 2], "u0_next": 1, "u1_next": 1, "c_next": [1, 1], "guard_name": "c_100",  "guard_idx": 0, "guard_val": [172, 100], "guard_dir": 1,  "simultaneous_u_off": false},
+        {"u0": 1, "u1": 1, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 1], "guard_name": "u0_off", "guard_idx": 3, "guard_val": [2, 1],     "guard_dir": -1, "simultaneous_u_off": true},
+        {"u0": 0, "u1": 0, "c": [1, 1], "u0_next": 0, "u1_next": 0, "c_next": [1, 2], "guard_name": "c_50",   "guard_idx": 0, "guard_val": [128, 100], "guard_dir": -1, "simultaneous_u_off": false},
+        {"u0": 0, "u1": 0, "c": [1, 2], "u0_next": 1, "u1_next": 1, "c_next": [1, 2], "guard_name": "u0_on",  "guard_idx": 3, "guard_val": [5, 1],     "guard_dir": 1,  "simultaneous_u_off": false}
+      ]
+    }
+  ]
+}

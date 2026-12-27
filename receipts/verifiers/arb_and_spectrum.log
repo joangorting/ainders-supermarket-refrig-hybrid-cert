@@ -1,0 +1,208 @@
+
+================================================================================
+INDEPENDENT ARB REPLICATION (23.0s): THEOREM T1A: 3-LEVEL MIDPOINT HYSTERESIS [1.30, 1.50, 1.70] ASYMMETRIC ATTRACTOR
+================================================================================
+  Whole-Box Period T* in [604.34240722, 604.34298707] s
+  Global Rigorous P(t) in [1.29999859, 1.70004879] bar | min_other_guard >= 3.7333e-02
+  Rigorous Power W_bar in [12929.3436, 12933.0147] W
+  Closed-valve min(Tw-Te) >= 4.134565 K | D0=[144.8915,145.0798], D1=[146.7460,146.9247] | mr0*=[8.3321e-64,1.0058e-63]
+  Krawczyk ||I - A(I-J)||_w <= 0.010149 -> PASS
+  Arb Gershgorin: rho <= 0.9583536 < 1 -> PASS
+
+================================================================================
+INDEPENDENT ARB REPLICATION (22.6s): THEOREM T1B: 2-LEVEL DEADBAND [1.30, 1.70] ASYMMETRIC ATTRACTOR
+================================================================================
+  Whole-Box Period T* in [600.28613281, 600.28657532] s
+  Global Rigorous P(t) in [1.26034716, 1.70005715] bar | min_other_guard >= 5.3934e-02
+  Rigorous Power W_bar in [13402.7102, 13407.3498] W
+  Closed-valve min(Tw-Te) >= 2.984043 K | D0=[168.0535,168.1817], D1=[166.1319,166.2695] | mr0*=[7.8787e-74,8.9561e-74]
+  Krawczyk ||I - A(I-J)||_w <= 0.037431 -> PASS
+  Arb Gershgorin: rho <= 0.7487556 < 1 -> PASS
+
+================================================================================
+INDEPENDENT ARB REPLICATION (11.2s): THEOREM T2: ANTI-PHASE SADDLE (ZERO COMPRESSOR SWITCHES UNDER 3-LVL & 2-LVL [1.30, 1.70])
+================================================================================
+  Doubled Half-Return Enclosure 2*tau(B) T* in [610.66772460, 610.66802979] s
+  Global Rigorous P(t) in [1.34674698, 1.56958881] bar | min_other_guard >= 4.6746e-02
+  Rigorous Power W_bar in [12949.0299, 12952.1937] W
+  Closed-valve min(Tw-Te) >= 4.341463 K | D0=[144.8841,145.0524], D1=[144.8841,145.0524] | mr0*=[8.4881e-64,1.0043e-63]
+  Krawczyk ||I - A(I-J)||_w <= 0.000102 -> PASS
+  Arb Gershgorin: lam_1 in [1.0513942, 1.1441908] > 1, max|lam_{2..8}| <= 0.4373701 < 1 -> PASS
+
+================================================================================
+INDEPENDENT ARB SYNC REPLICATION (22.5s): THEOREM T3A: 3-LEVEL ECC 2007 [1.30, 1.50, 1.70] SYNC INSTABILITY (BOULIGAND J+)
+================================================================================
+  Whole-Box Period T_sync* in [598.07220458, 598.07260132] s
+  Global Rigorous P(t) in [1.29999859, 1.70005815] bar | min_other_guard >= 4.9294e-02
+  Rigorous Power W_bar in [13040.8747, 13044.9559] W
+  Closed-valve min(Tw-Te) >= 5.128388 K | D=[149.7351,149.8939] | mr*=[6.8554e-66,8.0344e-66]
+  4D Sync Krawczyk ||I - A(I-J4)||_w <= 0.001763 -> PASS
+
+================================================================================
+INDEPENDENT ARB SYNC REPLICATION (23.3s): THEOREM T3B: 3-LEVEL MIDPOINT HYSTERESIS [1.25, 1.35, 1.45] DAY SYNC INSTABILITY
+================================================================================
+  Whole-Box Period T_sync* in [632.11383056, 632.11410523] s
+  Global Rigorous P(t) in [1.26168407, 1.46519797] bar | min_other_guard >= 1.1684e-02
+  Rigorous Power W_bar in [13493.9699, 13495.9523] W
+  Closed-valve min(Tw-Te) >= 6.017791 K | D=[176.6285,176.7279] | mr*=[1.4739e-77,1.6278e-77]
+  4D Sync Krawczyk ||I - A(I-J4)||_w <= 0.000858 -> PASS
+
+================================================================================
+INDEPENDENT ARB SYNC REPLICATION (21.7s): THEOREM T3C-1: 2-LEVEL DB=0.20 [1.30, 1.70] SYNC INSTABILITY (BOULIGAND J+)
+================================================================================
+  Whole-Box Period T_sync* in [586.00506591, 586.00540162] s
+  Global Rigorous P(t) in [1.26010111, 1.70006462] bar | min_other_guard >= 3.3027e-01
+  Rigorous Power W_bar in [13424.4295, 13429.2030] W
+  Closed-valve min(Tw-Te) >= 4.524644 K | D=[164.8108,164.9296] | mr*=[2.0074e-72,2.2605e-72]
+  4D Sync Krawczyk ||I - A(I-J4)||_w <= 0.001627 -> PASS
+
+================================================================================
+INDEPENDENT ARB SYNC REPLICATION (21.2s): THEOREM T3C-2: 2-LEVEL DB=0.22 [1.28, 1.72] SYNC STABILITY (BOULIGAND J+)
+================================================================================
+  Whole-Box Period T_sync* in [579.50775146, 579.50814820] s
+  Global Rigorous P(t) in [1.25890802, 1.72007129] bar | min_other_guard >= 7.1512e-02
+  Rigorous Power W_bar in [13422.6301, 13427.7519] W
+  Closed-valve min(Tw-Te) >= 3.547077 K | D=[163.2643,163.3933] | mr*=[9.3356e-72,1.0620e-71]
+  4D Sync Krawczyk ||I - A(I-J4)||_w <= 0.003102 -> PASS
+
+=== CROSS-VERIFIER INTERVAL & 448+256 JACOBIAN OVERLAP CHECK (C++17 vs 128-BIT ARB) ===
+  T1A  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[604.342559,604.342799] vs Arb T=[604.342407,604.342988]
+  T1B  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[600.286300,600.286537] vs Arb T=[600.286132,600.286576]
+  T2   : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=N/A | C++ T=[610.667816,610.668040] vs Arb T=[610.667724,610.668030]
+  T3A  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=True | C++ T=[598.072296,598.072516] vs Arb T=[598.072204,598.072602]
+  T3B  : T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=True | C++ T=[632.113922,632.114049] vs Arb T=[632.113830,632.114106]
+  T3C-1: T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=True | C++ T=[586.005142,586.005383] vs Arb T=[586.005065,586.005402]
+  T3C-2: T_ov=True | W_ov=True | P_ov=True | mr_ov=True | J64_ov=True | Jpre64_ov=True | C++ T=[579.507843,579.508127] vs Arb T=[579.507751,579.508149]
+>>> CROSS-VERIFIER OVERLAP (7/7 THEOREMS, 448/448 RETURN + 256/256 PRE-CLOSING ENTRIES): 100% PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): ARB-ODE T1A -- 3-LEVEL [1.30,1.50,1.70] ASYMMETRIC ATTRACTOR ===
+  mode=pf | ||I - R*V||_inf(mp) <= 7.018e-14
+  Disk 1: ctr~=-0.9559786+0.0000000j | mp:|lam| in [0.9536035, 0.9583537] (r<=2.38e-03) | Arb:[0.9536037, 0.9583536]
+  Disk 2: ctr~=+0.5094799+0.0000000j | mp:|lam| in [0.0609068, 0.9580529] (r<=4.49e-01) | Arb:[0.0609069, 0.9580528]
+  Disk 3: ctr~=+0.3354586+0.0662518j | mp:|lam| in [0.0000000, 0.9319897] (r<=5.91e-01) | Arb:[0.0000000, 0.9319568]
+  Disk 4: ctr~=+0.3354586-0.0662518j | mp:|lam| in [0.0000000, 0.9319570] (r<=5.91e-01) | Arb:[0.0000000, 0.9319896]
+  Disk 5: ctr~=+0.0000136+0.0000015j | mp:|lam| in [0.0000000, 0.9476098] (r<=9.48e-01) | Arb:[0.0000000, 0.9476097]
+>>> EXPONENTIAL STABILITY CHECK: rho_mp <= 0.9583537 (< 1), rho_arb <= 0.9583536 (< 1) : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): ARB-ODE T1B -- 2-LEVEL [1.30,1.70] ASYMMETRIC ATTRACTOR ===
+  mode=pf | ||I - R*V||_inf(mp) <= 4.273e-14
+  Disk 1: ctr~=+0.4332889-0.0000000j | mp:|lam| in [0.1178223, 0.7487556] (r<=3.16e-01) | Arb:[0.1178223, 0.7487556]
+  Disk 2: ctr~=+0.2045989-0.2107669j | mp:|lam| in [0.0000000, 0.7465112] (r<=4.53e-01) | Arb:[0.0000000, 0.7467088]
+  Disk 3: ctr~=+0.2045989+0.2107669j | mp:|lam| in [0.0000000, 0.7467088] (r<=4.53e-01) | Arb:[0.0000000, 0.7465112]
+  Disk 4: ctr~=-0.0217329+0.0000000j | mp:|lam| in [0.0000000, 0.7474978] (r<=7.26e-01) | Arb:[0.0000000, 0.7474978]
+  Disk 5: ctr~=+0.0000165+0.0000003j | mp:|lam| in [0.0000000, 0.7333113] (r<=7.34e-01) | Arb:[0.0000000, 0.7333114]
+>>> EXPONENTIAL STABILITY CHECK: rho_mp <= 0.7487556 (< 1), rho_arb <= 0.7487556 (< 1) : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): ARB-ODE T2 -- ANTI-PHASE SADDLE (FULL PERIOD H^2) ===
+  mode=saddle | ||I - R*V||_inf(mp) <= 9.626e-15
+  Disk 1: ctr~=+1.0977925+0.0000000j | mp:|lam| in [1.0579537, 1.1376314] (r<=3.99e-02) | Arb:[1.0579537, 1.1376314]
+  Disk 2: ctr~=+0.4318742+0.0000000j | mp:|lam| in [0.4265346, 0.4372139] (r<=5.34e-03) | Arb:[0.4265346, 0.4372139]
+  Disk 3: ctr~=+0.4066189+0.0000000j | mp:|lam| in [0.4014662, 0.4117715] (r<=5.16e-03) | Arb:[0.4014662, 0.4117715]
+  Disk 4: ctr~=+0.0382311+0.0000000j | mp:|lam| in [0.0374619, 0.0390003] (r<=7.70e-04) | Arb:[0.0374619, 0.0390003]
+  Disk 5: ctr~=+0.0000118+0.0000000j | mp:|lam| in [0.0000000, 0.0052520] (r<=5.25e-03) | Arb:[0.0000000, 0.0052520]
+>>> CODIM-1 SADDLE CHECK: lam_1 in [1.0579537, 1.1376314] (Arb [1.0579537, 1.1376314], Re_lo=1.0579537 > 1), max|lam_{2..8}| <= 0.4372139 < 1 : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): ARB-ODE T3A -- 3-LEVEL [1.30,1.50,1.70] SYNC INSTABILITY ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.004e-14
+  Disk 1: ctr~=+2.2772596+0.0000000j | mp:|lam| in [2.1944686, 2.3600507] (r<=8.28e-02) | Arb:[2.1944686, 2.3600507]
+  Disk 2: ctr~=+0.4211805+0.0000000j | mp:|lam| in [0.4125855, 0.4297754] (r<=8.60e-03) | Arb:[0.4125855, 0.4297754]
+  Disk 3: ctr~=+0.3892753+0.0000000j | mp:|lam| in [0.3791249, 0.3994257] (r<=1.02e-02) | Arb:[0.3791249, 0.3994257]
+  Disk 4: ctr~=-0.0270024+0.0000000j | mp:|lam| in [0.0265997, 0.0274051] (r<=4.03e-04) | Arb:[0.0265997, 0.0274051]
+  Disk 5: ctr~=+0.0000068+0.0000000j | mp:|lam| in [0.0000000, 0.5898482] (r<=5.90e-01) | Arb:[0.0000000, 0.5898482]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.595006, -0.592698] | mp:[-0.599858, -0.587846] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+3.770252, +3.797134] | mp:[+3.705401, +3.861987] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [2.1944686, 2.3600507] (Re_lo=2.1944686 > 1), max|lam_{2..8}| <= 0.5898482 < 1 : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): ARB-ODE T3B -- 3-LEVEL [1.25,1.35,1.45] SYNC INSTABILITY ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.420e-14
+  Disk 1: ctr~=+1.5340003+0.0000000j | mp:|lam| in [1.4746657, 1.5933349] (r<=5.94e-02) | Arb:[1.4746657, 1.5933349]
+  Disk 2: ctr~=+0.4046646+0.0000000j | mp:|lam| in [0.3986371, 0.4106921] (r<=6.03e-03) | Arb:[0.3986371, 0.4106921]
+  Disk 3: ctr~=+0.3806234+0.0000000j | mp:|lam| in [0.3731226, 0.3881242] (r<=7.51e-03) | Arb:[0.3731226, 0.3881242]
+  Disk 4: ctr~=-0.0000818+0.0000000j | mp:|lam| in [0.0000000, 0.1395310] (r<=1.40e-01) | Arb:[0.0000000, 0.1395310]
+  Disk 5: ctr~=+0.0000076+0.0000000j | mp:|lam| in [0.0000000, 0.1369900] (r<=1.37e-01) | Arb:[0.0000000, 0.1369900]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.595769, -0.593424] | mp:[-0.598263, -0.590930] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+4.299302, +4.320320] | mp:[+4.272513, +4.347110] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [1.4746657, 1.5933349] (Re_lo=1.4746657 > 1), max|lam_{2..8}| <= 0.4106921 < 1 : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): ARB-ODE T3C-1 -- 2-LEVEL DB=0.20 [1.30,1.70] SYNC INSTABILITY ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.800e-14
+  Disk 1: ctr~=+1.8591984+0.0000000j | mp:|lam| in [1.8028974, 1.9154994] (r<=5.64e-02) | Arb:[1.8028974, 1.9154994]
+  Disk 2: ctr~=+0.4412881+0.0000000j | mp:|lam| in [0.4355171, 0.4470590] (r<=5.78e-03) | Arb:[0.4355171, 0.4470590]
+  Disk 3: ctr~=+0.4143148+0.0000000j | mp:|lam| in [0.4046535, 0.4239761] (r<=9.67e-03) | Arb:[0.4046535, 0.4239761]
+  Disk 4: ctr~=-0.0022914+0.0000000j | mp:|lam| in [0.0003979, 0.0041849] (r<=1.90e-03) | Arb:[0.0003979, 0.0041849]
+  Disk 5: ctr~=+0.0000097+0.0000000j | mp:|lam| in [0.0000000, 0.4949075] (r<=4.95e-01) | Arb:[0.0000000, 0.4949075]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.593827, -0.591169] | mp:[-0.601112, -0.583885] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+4.009900, +4.042114] | mp:[+3.919303, +4.132715] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [1.8028974, 1.9154994] (Re_lo=1.8028974 > 1), max|lam_{2..8}| <= 0.5449992 < 1 : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): THEOREM T1A -- 3-LEVEL [1.30,1.50,1.70] ASYMMETRIC ATTRACTOR ===
+  mode=pf | ||I - R*V||_inf(mp) <= 7.641e-14
+  Disk 1: ctr~=-0.9559749-0.0000000j | mp:|lam| in [0.9549698, 0.9569801] (r<=1.01e-03) | Arb:[0.9549700, 0.9569799]
+  Disk 2: ctr~=+0.5094798+0.0000000j | mp:|lam| in [0.0620829, 0.9568767] (r<=4.48e-01) | Arb:[0.0620830, 0.9568765]
+  Disk 3: ctr~=+0.3354585-0.0662518j | mp:|lam| in [0.0000000, 0.9321028] (r<=5.91e-01) | Arb:[0.0000000, 0.9321026]
+  Disk 4: ctr~=+0.3354585+0.0662518j | mp:|lam| in [0.0000000, 0.9318316] (r<=5.90e-01) | Arb:[0.0000000, 0.9318315]
+  Disk 5: ctr~=+0.0000081+0.0000013j | mp:|lam| in [0.0000000, 0.9151235] (r<=9.16e-01) | Arb:[0.0000000, 0.9151234]
+>>> EXPONENTIAL STABILITY CHECK: rho_mp <= 0.9569801 (< 1), rho_arb <= 0.9569799 (< 1) : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): THEOREM T1B -- 2-LEVEL [1.30,1.70] ASYMMETRIC ATTRACTOR ===
+  mode=pf | ||I - R*V||_inf(mp) <= 1.625e-14
+  Disk 1: ctr~=+0.4332889-0.0000000j | mp:|lam| in [0.2833302, 0.5832476] (r<=1.50e-01) | Arb:[0.2833302, 0.5832476]
+  Disk 2: ctr~=+0.2045997-0.2107676j | mp:|lam| in [0.0055864, 0.5818964] (r<=2.89e-01) | Arb:[0.0055864, 0.5818964]
+  Disk 3: ctr~=+0.2045997+0.2107676j | mp:|lam| in [0.0054800, 0.5820028] (r<=2.89e-01) | Arb:[0.0054800, 0.5820028]
+  Disk 4: ctr~=-0.0217328+0.0000000j | mp:|lam| in [0.0000000, 0.5821633] (r<=5.61e-01) | Arb:[0.0000000, 0.5821633]
+  Disk 5: ctr~=+0.0000165+0.0000003j | mp:|lam| in [0.0000000, 0.5710619] (r<=5.72e-01) | Arb:[0.0000000, 0.5710619]
+>>> EXPONENTIAL STABILITY CHECK: rho_mp <= 0.5832476 (< 1), rho_arb <= 0.5832476 (< 1) : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): THEOREM T2 -- ANTI-PHASE SADDLE (FULL PERIOD H^2, ZERO COMP SWITCHES) ===
+  mode=saddle | ||I - R*V||_inf(mp) <= 1.471e-14
+  Disk 1: ctr~=+1.0977925+0.0000000j | mp:|lam| in [1.0579940, 1.1375911] (r<=3.98e-02) | Arb:[1.0579940, 1.1375911]
+  Disk 2: ctr~=+0.4318742+0.0000000j | mp:|lam| in [0.4265562, 0.4371922] (r<=5.32e-03) | Arb:[0.4265562, 0.4371922]
+  Disk 3: ctr~=+0.4066188+0.0000000j | mp:|lam| in [0.4014822, 0.4117554] (r<=5.14e-03) | Arb:[0.4014822, 0.4117554]
+  Disk 4: ctr~=+0.0382311+0.0000000j | mp:|lam| in [0.0374881, 0.0389741] (r<=7.43e-04) | Arb:[0.0374881, 0.0389741]
+  Disk 5: ctr~=+0.0000118+0.0000000j | mp:|lam| in [0.0000000, 0.0038419] (r<=3.83e-03) | Arb:[0.0000000, 0.0038419]
+>>> CODIM-1 SADDLE CHECK: lam_1 in [1.0579940, 1.1375911] (Arb [1.0579940, 1.1375911], Re_lo=1.0579940 > 1), max|lam_{2..8}| <= 0.4371922 < 1 : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): THEOREM T3A -- 3-LEVEL [1.30,1.50,1.70] SYNC INSTABILITY ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 8.014e-15
+  Disk 1: ctr~=+2.2772591+0.0000000j | mp:|lam| in [2.1961490, 2.3583691] (r<=8.12e-02) | Arb:[2.1961490, 2.3583691]
+  Disk 2: ctr~=+0.4211805+0.0000000j | mp:|lam| in [0.4138232, 0.4285377] (r<=7.36e-03) | Arb:[0.4138232, 0.4285377]
+  Disk 3: ctr~=+0.3892753+0.0000000j | mp:|lam| in [0.3804348, 0.3981157] (r<=8.85e-03) | Arb:[0.3804348, 0.3981157]
+  Disk 4: ctr~=-0.0270023+0.0000000j | mp:|lam| in [0.0266869, 0.0273178] (r<=3.16e-04) | Arb:[0.0266869, 0.0273178]
+  Disk 5: ctr~=+0.0000068+0.0000000j | mp:|lam| in [0.0000000, 0.4301881] (r<=4.31e-01) | Arb:[0.0000000, 0.4301881]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.594748, -0.592955] | mp:[-0.597457, -0.590247] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+3.773245, +3.794141] | mp:[+3.737028, +3.830359] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [2.1961490, 2.3583691] (Re_lo=2.1961490 > 1), max|lam_{2..8}| <= 0.4301881 < 1 : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): THEOREM T3B -- 3-LEVEL [1.25,1.35,1.45] DAY SYNC INSTABILITY ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.013e-14
+  Disk 1: ctr~=+1.5340024+0.0000000j | mp:|lam| in [1.4753158, 1.5926889] (r<=5.87e-02) | Arb:[1.4753158, 1.5926889]
+  Disk 2: ctr~=+0.4046646+0.0000000j | mp:|lam| in [0.3990838, 0.4102454] (r<=5.59e-03) | Arb:[0.3990838, 0.4102454]
+  Disk 3: ctr~=+0.3806233+0.0000000j | mp:|lam| in [0.3736565, 0.3875902] (r<=6.97e-03) | Arb:[0.3736565, 0.3875902]
+  Disk 4: ctr~=-0.0000818+0.0000000j | mp:|lam| in [0.0000000, 0.0972355] (r<=9.72e-02) | Arb:[0.0000000, 0.0972355]
+  Disk 5: ctr~=+0.0000076+0.0000000j | mp:|lam| in [0.0000000, 0.0955494] (r<=9.56e-02) | Arb:[0.0000000, 0.0955494]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.595424, -0.593768] | mp:[-0.596888, -0.592305] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+4.302387, +4.317235] | mp:[+4.286657, +4.332965] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [1.4753158, 1.5926889] (Re_lo=1.4753158 > 1), max|lam_{2..8}| <= 0.4102454 < 1 : PASS <<<
+
+=== DUAL-BACKEND RIGOROUS GERSHGORIN (mpmath.iv 50d + Arb 160b): THEOREM T3C-1 -- 2-LEVEL DB=0.20 [1.30,1.70] SYNC INSTABILITY ===
+  mode=bouligand_unstable | ||I - R*V||_inf(mp) <= 1.540e-14
+  Disk 1: ctr~=+1.8591987+0.0000000j | mp:|lam| in [1.7937574, 1.9246400] (r<=6.55e-02) | Arb:[1.7937574, 1.9246400]
+  Disk 2: ctr~=+0.4412880+0.0000000j | mp:|lam| in [0.4358944, 0.4466817] (r<=5.40e-03) | Arb:[0.4358944, 0.4466817]
+  Disk 3: ctr~=+0.4143148+0.0000000j | mp:|lam| in [0.4052228, 0.4234067] (r<=9.10e-03) | Arb:[0.4052228, 0.4234067]
+  Disk 4: ctr~=-0.0022914+0.0000000j | mp:|lam| in [0.0008007, 0.0037821] (r<=1.50e-03) | Arb:[0.0008007, 0.0037821]
+  Disk 5: ctr~=+0.0000172+0.0000000j | mp:|lam| in [0.0000000, 0.4277467] (r<=4.28e-01) | Arb:[0.0000000, 0.4277467]
+  Opening-time ray v1_cone[Ta2] in Arb:[-0.593647, -0.591349] | mp:[-0.598479, -0.586518] < 0 (ok=True)
+  Closing-time ray (M_pre_uoff*v1_cone)[Ta2] in Arb:[+4.012118, +4.039896] | mp:[+3.952012, +4.100004] > 0 (ok=True)
+>>> BOULIGAND SYNC INSTABILITY CHECK (CONES {1<2} & {2<1} BY Z2): lam_perp in [1.7937574, 1.9246400] (Re_lo=1.7937574 > 1), max|lam_{2..8}| <= 0.4466817 < 1 : PASS <<<
+
+=== ALL 4 BOULIGAND SUBDIFFERENTIAL PIECES AT DB=0.22 [1.28, 1.72] (160-BIT ARB + 50-DIGIT mpmath.iv) ===
+  Exact certificate box 4D Krawczyk deriv ||I-A(I-J4)||_w <= 0.003102 (Arb) / 0.003102 (mp) | normalized inclusion <= 0.005744 (Arb) / 0.005744 (mp) < 1 -> PASS
+  Common Lyapunov norm ||J_same_stay||_P <= 0.8759498 (Arb 160b) / 0.8756900 (mpmath.iv 50d) : PASS (< 1)
+  Common Lyapunov norm ||J_same_flip||_P <= 0.9128826 (Arb 160b) / 0.9121345 (mpmath.iv 50d) : PASS (< 1)
+  Common Lyapunov norm ||J_swap_stay||_P <= 0.8735165 (Arb 160b) / 0.8732849 (mpmath.iv 50d) : PASS (< 1)
+  Common Lyapunov norm ||J_swap_flip||_P <= 0.9054181 (Arb 160b) / 0.9047796 (mpmath.iv 50d) : PASS (< 1)
+>>> ALL 4 BOULIGAND CONES CERTIFIED CONTRACTIVE IN ONE COMMON NORM (DUAL-BACKEND ARB + MPMATH.IV): PASS <<<
+
+>>> NATIVE RUNTIME arb_to_mp_iv EXACT-FRACTION TRANSFERS VERIFIED: 852 <<<
+
+=== ALL INDEPENDENT ARB + DUAL-BACKEND SPECTRAL + 4-CONE LYAPUNOV CHECKS PASSED! ===

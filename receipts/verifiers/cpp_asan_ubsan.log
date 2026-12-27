@@ -1,0 +1,138 @@
+
+================================================================================
+THEOREM T1A: 3-LEVEL MIDPOINT HYSTERESIS [1.30, 1.50, 1.70] ASYMMETRIC ATTRACTOR
+================================================================================
+Center x* = [1.403223436695, 2.287341337384, 1.826988254144, 0.000000e+00, 2.016936929072, 0.296876044218, 3.882826433928, 0.000000e+00]
+Whole-Box Period T* in [604.3425598141, 604.3427982334] s (width<=2.385e-04 s)
+Global Rigorous P(t) in [1.29999999, 1.70000003] bar (ALL tubes & brackets)
+Min non-target active guard clearance across ALL tubes >= 3.733367e-02
+Rigorous Time-Averaged Compressor Power W_bar in [12930.8299, 12931.5272] W
+  Arc 1 (u0_off ): tau_box=[75.205917, 75.205941], slope=[-6.8644e-02, -6.8642e-02], P=[1.40227, 1.59879], min_other>=1.012e-01
+  Arc 2 (u1_on  ): tau_box=[14.350265, 14.350289], slope=[+1.2035e-02, +1.2036e-02], P=[1.59303, 1.60015], min_other>=9.985e-02
+  Arc 3 (c_100  ): tau_box=[62.466796, 62.466832], slope=[+7.9233e-04, +7.9235e-04], P=[1.59071, 1.70001], min_other>=2.907e-01
+  Arc 4 (u1_off ): tau_box=[19.405578, 19.405613], slope=[-6.6192e-02, -6.6191e-02], P=[1.53733, 1.70001], min_other>=3.733e-02
+  Arc 5 (c_50_dn): tau_box=[4.707458, 4.707493], slope=[-8.3373e-03, -8.3372e-03], P=[1.49999, 1.53734], min_other>=2.999e+00
+  Arc 6 (c_0    ): tau_box=[314.691375, 314.691428], slope=[-2.4680e-04, -2.4679e-04], P=[1.29999, 1.50153], min_other>=1.984e-01
+  Arc 7 (c_50_up): tau_box=[25.756790, 25.756806], slope=[+7.7736e-03, +7.7737e-03], P=[1.29999, 1.50001], min_other>=1.089e+00
+  Arc 8 (u0_on  ): tau_box=[87.758377, 87.758400], slope=[+1.1993e-02, +1.1994e-02], P=[1.40322, 1.50001], min_other>=1.032e-01
+  K[0]-x[0] in [-4.041e-10, +4.041e-10] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[1]-x[1] in [-2.284e-09, +2.284e-09] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[2]-x[2] in [-4.095e-09, +4.095e-09] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[3]-x[3] in [-1.757e-18, +1.757e-18] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[4]-x[4] in [-4.792e-09, +4.792e-09] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[5]-x[5] in [-7.435e-09, +7.435e-09] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[6]-x[6] in [-7.182e-09, +7.182e-09] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[7]-x[7] in [-1.200e-18, +1.200e-18] vs [-2.0e-08, +2.0e-08]  INSIDE
+Max entry rad of J_box <= 2.0112e-03 | ||I - A(I-J_box)||_w <= 0.004798
+>>> KRAWCZYK EXISTENCE & UNIQUENESS + FULL HYBRID ITINERARY: CERTIFIED PASS! <<<
+  Closed-valve min(Tw-Te) >= 4.138354 K | D0 in [144.9708, 145.0005], D1 in [146.8215, 146.8492] | mr* in [9.0200e-64, 9.2911e-64] & [1.4594e-64, 1.5003e-64] kg
+
+================================================================================
+THEOREM T1B: 2-LEVEL DEADBAND [1.30, 1.70] ASYMMETRIC ATTRACTOR
+================================================================================
+Center x* = [1.383168836915, 2.329198283711, 1.806615050835, 0.000000e+00, 2.411154176054, -4.481390053674, 4.637533290891, 5.452241e-01]
+Whole-Box Period T* in [600.2863006586, 600.2865362173] s (width<=2.356e-04 s)
+Global Rigorous P(t) in [1.26038856, 1.70000006] bar (ALL tubes & brackets)
+Min non-target active guard clearance across ALL tubes >= 5.393472e-02
+Rigorous Time-Averaged Compressor Power W_bar in [13404.5958, 13405.4646] W
+  Arc 1 (u1_off ): tau_box=[40.245208, 40.245232], slope=[-6.8659e-02, -6.8658e-02], P=[1.38316, 1.64607], min_other>=5.393e-02
+  Arc 2 (c_100  ): tau_box=[20.846618, 20.846671], slope=[+1.2431e-03, +1.2432e-03], P=[1.64606, 1.70001], min_other>=1.196e+00
+  Arc 3 (u0_off ): tau_box=[18.899185, 18.899220], slope=[-6.5529e-02, -6.5528e-02], P=[1.54620, 1.70001], min_other>=2.462e-01
+  Arc 4 (c_50   ): tau_box=[28.964035, 28.964051], slope=[-8.1289e-03, -8.1288e-03], P=[1.29999, 1.54621], min_other>=2.999e+00
+  Arc 5 (u1_on  ): tau_box=[459.813262, 459.813298], slope=[+1.1993e-02, +1.1994e-02], P=[1.26038, 1.30001], min_other>=3.841e-01
+  Arc 6 (u0_on  ): tau_box=[31.517990, 31.518068], slope=[+1.2041e-02, +1.2042e-02], P=[1.26038, 1.38317], min_other>=3.168e-01
+  K[0]-x[0] in [-3.485e-09, +3.485e-09] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[1]-x[1] in [-2.762e-09, +2.762e-09] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[2]-x[2] in [-3.128e-09, +3.128e-09] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[3]-x[3] in [-2.081e-18, +2.081e-18] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[4]-x[4] in [-1.771e-09, +1.771e-09] vs [-2.0e-08, +2.0e-08]  INSIDE
+  K[5]-x[5] in [-1.450e-07, +1.450e-07] vs [-3.0e-07, +3.0e-07]  INSIDE
+  K[6]-x[6] in [-3.022e-08, +3.022e-08] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K[7]-x[7] in [-6.763e-09, +6.763e-09] vs [-2.0e-08, +2.0e-08]  INSIDE
+Max entry rad of J_box <= 2.4861e-02 | ||I - A(I-J_box)||_w <= 0.024307
+>>> KRAWCZYK EXISTENCE & UNIQUENESS + FULL HYBRID ITINERARY: CERTIFIED PASS! <<<
+  Closed-valve min(Tw-Te) >= 2.992738 K | D0 in [168.1083, 168.1270], D1 in [166.1903, 166.2111] | mr* in [8.3223e-74, 8.4786e-74] & [5.4511e-73, 5.5651e-73] kg
+
+================================================================================
+THEOREM T2: ANTI-PHASE SADDLE (ZERO COMPRESSOR SWITCHES UNDER 3-LVL & 2-LVL [1.30, 1.70])
+================================================================================
+Center x* = [1.347127104842, 2.247141354810, 1.846554720943, 0.000000e+00, 1.710836563273, -4.161821273001, 0.853950065537, 1.446173e-20]
+Doubled Half-Return Enclosure 2*tau(B) T* in [610.6678161619, 610.6680393221] s (width<=2.232e-04 s)
+Global Rigorous P(t) in [1.34678239, 1.56957292] bar (ALL tubes & brackets)
+Min non-target active guard clearance across ALL tubes >= 4.678239e-02
+Rigorous Time-Averaged Compressor Power W_bar in [12950.0234, 12951.2017] W
+  Arc 1 (u0_off ): tau_box=[73.282485, 73.282521], slope=[-7.1287e-02, -7.1286e-02], P=[1.34678, 1.56714], min_other>=4.678e-02
+  Arc 2 (u1_on  ): tau_box=[232.051422, 232.051500], slope=[+1.1948e-02, +1.1949e-02], P=[1.34712, 1.56958], min_other>=4.712e-02
+  K[0]-x[0] in [-7.971e-12, +7.969e-12] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K[1]-x[1] in [-6.191e-11, +6.194e-11] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K[2]-x[2] in [-5.403e-11, +5.403e-11] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K[3]-x[3] in [-1.396e-16, +1.396e-16] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K[4]-x[4] in [-7.339e-11, +7.341e-11] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K[5]-x[5] in [-1.012e-10, +1.012e-10] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K[6]-x[6] in [-9.155e-11, +9.156e-11] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K[7]-x[7] in [-2.803e-17, +2.803e-17] vs [-1.0e-07, +1.0e-07]  INSIDE
+Max entry rad of J_box <= 2.8083e-05 | ||I - A(I-J_box)||_w <= 0.000075
+>>> KRAWCZYK EXISTENCE & UNIQUENESS + FULL HYBRID ITINERARY: CERTIFIED PASS! <<<
+  Closed-valve min(Tw-Te) >= 4.344117 K | D0 in [144.9424, 144.9941], D1 in [144.9424, 144.9941] | mr* in [8.9973e-64, 9.4742e-64] & [8.9973e-64, 9.4742e-64] kg
+
+================================================================================
+THEOREM T3A: 3-LEVEL ECC 2007 [1.30, 1.50, 1.70] SYNC INSTABILITY (BOULIGAND J+)
+================================================================================
+Center y4_sync* = [1.349552123684, 2.330298353192, 1.806075532290, 0.000000e+00]
+Whole-Box Period T_sync* in [598.0722961422, 598.0725154881] s (width<=2.194e-04 s)
+Global Rigorous P(t) in [1.29999999, 1.70000018] bar | Min non-target guard clearance >= 4.9370e-02
+Rigorous Time-Averaged Power W_bar in [13042.5340, 13043.2961] W
+  K4[0]-y[0] in [-4.785e-11, +4.788e-11] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[1]-y[1] in [-8.761e-10, +8.761e-10] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[2]-y[2] in [-1.778e-09, +1.778e-09] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[3]-y[3] in [-2.147e-18, +2.147e-18] vs [-1.0e-07, +1.0e-07]  INSIDE
+Max entry rad of Bouligand J+([X_sync]) <= 2.0778e-03 | ||I - A(I-J4)||_w <= 0.001204
+>>> 4D SYNC KRAWCZYK + BOULIGAND J+ ENCLOSURE: CERTIFIED PASS! <<<
+  Closed-valve min(Tw-Te) >= 5.160007 K | D in [149.8023, 149.8267] | mr* in [7.3319e-66, 7.5124e-66] kg
+
+================================================================================
+THEOREM T3B: 3-LEVEL MIDPOINT HYSTERESIS [1.25, 1.35, 1.45] DAY SYNC INSTABILITY
+================================================================================
+Center y4_sync* = [1.261769168379, 2.139959139179, 1.898703147293, 0.000000e+00]
+Whole-Box Period T_sync* in [632.1139221183, 632.1140480050] s (width<=1.259e-04 s)
+Global Rigorous P(t) in [1.26176736, 1.46516408] bar | Min non-target guard clearance >= 1.1767e-02
+Rigorous Time-Averaged Power W_bar in [13494.7904, 13495.1329] W
+  K4[0]-y[0] in [-8.926e-12, +8.921e-12] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[1]-y[1] in [-2.752e-10, +2.752e-10] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[2]-y[2] in [-4.227e-10, +4.227e-10] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[3]-y[3] in [-1.349e-18, +1.349e-18] vs [-1.0e-07, +1.0e-07]  INSIDE
+Max entry rad of Bouligand J+([X_sync]) <= 1.0513e-03 | ||I - A(I-J4)||_w <= 0.000507
+>>> 4D SYNC KRAWCZYK + BOULIGAND J+ ENCLOSURE: CERTIFIED PASS! <<<
+  Closed-valve min(Tw-Te) >= 6.043806 K | D in [176.6715, 176.6849] | mr* in [1.5386e-77, 1.5594e-77] kg
+
+================================================================================
+THEOREM T3C-1: 2-LEVEL DB=0.20 [1.30, 1.70] SYNC INSTABILITY (BOULIGAND J+)
+================================================================================
+Center y4_sync* = [1.260185895485, 2.373163282919, 1.785190834161, 0.000000e+00]
+Whole-Box Period T_sync* in [586.0051422113, 586.0053825385] s (width<=2.404e-04 s)
+Global Rigorous P(t) in [1.26018437, 1.70000013] bar | Min non-target guard clearance >= 3.3027e-01
+Rigorous Time-Averaged Power W_bar in [13426.3703, 13427.2628] W
+  K4[0]-y[0] in [-8.683e-12, +8.680e-12] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[1]-y[1] in [-4.544e-10, +4.543e-10] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[2]-y[2] in [-7.211e-10, +7.211e-10] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[3]-y[3] in [-5.928e-18, +5.928e-18] vs [-1.0e-07, +1.0e-07]  INSIDE
+Max entry rad of Bouligand J+([X_sync]) <= 2.2677e-03 | ||I - A(I-J4)||_w <= 0.001206
+>>> 4D SYNC KRAWCZYK + BOULIGAND J+ ENCLOSURE: CERTIFIED PASS! <<<
+  Closed-valve min(Tw-Te) >= 4.558770 K | D in [164.8614, 164.8789] | mr* in [2.1118e-72, 2.1488e-72] kg
+
+================================================================================
+THEOREM T3C-2: 2-LEVEL DB=0.22 [1.28, 1.72] SYNC STABILITY (BOULIGAND J+)
+================================================================================
+Center y4_sync* = [1.258992821998, 2.404950777123, 1.769699646667, 0.000000e+00]
+Whole-Box Period T_sync* in [579.5078430170, 579.5081262594] s (width<=2.833e-04 s)
+Global Rigorous P(t) in [1.25899151, 1.72000014] bar | Min non-target guard clearance >= 7.1513e-02
+Rigorous Time-Averaged Power W_bar in [13424.7090, 13425.6738] W
+  K4[0]-y[0] in [-8.498e-12, +8.494e-12] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[1]-y[1] in [-6.085e-10, +6.085e-10] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[2]-y[2] in [-9.876e-10, +9.876e-10] vs [-1.0e-07, +1.0e-07]  INSIDE
+  K4[3]-y[3] in [-4.037e-18, +4.037e-18] vs [-1.0e-07, +1.0e-07]  INSIDE
+Max entry rad of Bouligand J+([X_sync]) <= 3.9262e-03 | ||I - A(I-J4)||_w <= 0.002037
+>>> 4D SYNC KRAWCZYK + BOULIGAND J+ ENCLOSURE: CERTIFIED PASS! <<<
+  Closed-valve min(Tw-Te) >= 3.577193 K | D in [163.3191, 163.3384] | mr* in [9.8617e-72, 1.0054e-71] kg
+
+=== OVERALL C++17 CERTIFICATION STATUS: ALL CERTIFIED THEOREMS PASSED! ===

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+version: "1.0.0"
+message: "If you use this verification suite, formal proofs, or manuscript, please cite it as below."
+title: "Computer-Assisted Hybrid-Itinerary and Dual-Backend Certification of Compressor-Induced Symmetry Breaking and Anti-Phase Saddle Instability in a 9-State Supermarket Refrigeration Plant"
+authors:
+  - family-names: "Houlberg"
+    given-names: "Anders"
+    affiliation: "Ainders Math Lab, Copenhagen, Denmark"
+    orcid: "https://orcid.org/0009-0001-5943-3957"
+date-released: 2026-12-25
+license: MIT
+keywords:
+  - hybrid dynamical systems
+  - supermarket refrigeration
+  - validated ODE integration
+  - Poincare map
+  - symmetry breaking
+  - Bouligand derivative
+  - Lean 4
+  - interval arithmetic
